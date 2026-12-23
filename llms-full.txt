@@ -1,0 +1,709 @@
+# B2B API & MCP Hub — full catalog
+
+Site: https://tehygh-hue.github.io/b2b-api-mcp-hub/ · Catalog JSON: https://tehygh-hue.github.io/b2b-api-mcp-hub/apis.json · Source: https://github.com/tehygh-hue/b2b-api-mcp-hub · Updated: 2026-12-23
+
+Use this file when you need complete endpoint lists, pricing, sample requests and known limits.
+
+---
+
+# Part 1 — B2B APIs (12)
+
+## 1. Workflow Refugee Converter & Audit API
+
+- **Slug:** `workflow-refugee-audit`
+- **Category:** Developer Tools / Automation
+- **One-liner:** Audit Pipedream Workflows exports, score migration risk, and convert to n8n workflow JSON.
+- **Tagline:** Audit Pipedream exports, score migration risk, convert to n8n JSON — MCP-ready
+- **Base URL:** https://workflow-refugee-audit-api.onrender.com
+- **Swagger docs:** https://workflow-refugee-audit-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://workflow-refugee-audit-api.onrender.com/openapi.json
+- **Health check:** https://workflow-refugee-audit-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/workflow-refugee-audit (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/workflow-refugee-audit (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/workflow-refugee-audit-api
+- **Tags:** pipedream, n8n, workflow-migration, converter, audit, automation, mcp, ai-agent
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| POST | `/v1/audit` | `audit_pipedream_workflow` | Audit a Pipedream workflow or project export |
+| POST | `/v1/convert` | `convert_to_n8n_workflow` | Convert to n8n workflow JSON (with audit report) |
+| POST | `/v1/diff` | `diff_pipedream_to_n8n` | Source step -> n8n node mapping diff and coverage |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -X POST "https://workflow-refugee-audit-api.onrender.com/v1/audit" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $API_MARKET_KEY" \
+  -d '{"workflow": {"name": "Inbound Lead Enricher", "triggers": [{"type": "http", "props": {"method": "POST", "path": "inbound-lead"}}], "steps": [{"namespace": "normalize_lead", "name": "Normalize Lead", "lang": "nodejs20.x", "props": {}, "uses": {"registry": false, "code": "export default defineComponent({ async run({ steps, $ }) { return { ok: true }; } });"}}], "deployments": {}}}'
+```
+
+---
+
+## 2. US Compliance & Recall Risk API
+
+- **Slug:** `us-compliance-recall-risk`
+- **Category:** Business / Compliance & Risk
+- **One-liner:** Screen products by brand, UPC or model against FDA + CPSC + NHTSA recalls with a 0–100 risk score.
+- **Tagline:** Screen any product, brand, UPC or model against FDA + CPSC + NHTSA recalls — 0–100 risk score, action steps, MCP-ready
+- **Base URL:** https://us-compliance-recall-risk-api.onrender.com
+- **Swagger docs:** https://us-compliance-recall-risk-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://us-compliance-recall-risk-api.onrender.com/openapi.json
+- **Health check:** https://us-compliance-recall-risk-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/us-compliance-recall-risk (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/us-compliance-recall-risk (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/us-compliance-recall-risk-api
+- **Tags:** recall, compliance, fda, openfda, cpsc, nhtsa, product-safety, ecommerce, risk-score, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| POST | `/v1/risk-check` | `compliance_risk_check` | Recall risk score + action recommendation for one product |
+| POST | `/v1/recalls/search` | `search_recall_records` | Search normalized US recall records |
+| POST | `/v1/batch-screen` | `batch_screen_products` | Screen up to 50 SKUs for recall risk in one call |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -X POST "https://us-compliance-recall-risk-api.onrender.com/v1/risk-check" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $API_MARKET_KEY" \
+  -d '{"brand": "Vuly Play", "product": "Vuly Play Max 2.1 Swing Sets", "category": "consumer_product", "lookback_days": 365}'
+```
+
+---
+
+## 3. Dependency Patch Priority & Exploit Risk API
+
+- **Slug:** `dependency-patch-priority`
+- **Category:** Developer Tools / Security
+- **One-liner:** Score any package@version for patch urgency with OSV + CISA KEV + EPSS, fixed versions and a CI gate.
+- **Tagline:** Score any package@version for patch urgency with OSV + CISA KEV + EPSS — 0–100 score, fixed version, CI gate boolean, MCP-ready
+- **Base URL:** https://dependency-patch-priority-api.onrender.com
+- **Swagger docs:** https://dependency-patch-priority-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://dependency-patch-priority-api.onrender.com/openapi.json
+- **Health check:** https://dependency-patch-priority-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/dependency-patch-priority (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/dependency-patch-priority (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/dependency-patch-priority-api
+- **Tags:** dependency, vulnerability, patch-priority, osv, cisa-kev, epss, exploit, cvss, sbom, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| POST | `/v1/package-risk` | `package_patch_priority` | Patch priority score + exploit risk for one package@version |
+| POST | `/v1/batch-audit` | `batch_audit_dependencies` | Audit 1–50 dependencies and get a CI gate summary |
+| POST | `/v1/kev/check` | `kev_epss_exploit_check` | Check 1–100 CVE IDs against CISA KEV + FIRST EPSS |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -X POST "https://dependency-patch-priority-api.onrender.com/v1/package-risk" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $API_MARKET_KEY" \
+  -d '{"ecosystem": "Maven", "package": "org.apache.logging.log4j:log4j-core", "version": "2.14.1"}'
+```
+
+---
+
+## 4. Federal Register Change-Diff Decision API
+
+- **Slug:** `federal-register-change-diff`
+- **Category:** Government / Regulatory Data
+- **One-liner:** Typed diffs of U.S. federal rule changes — effective-date and comment-deadline moves, delays, corrections.
+- **Tagline:** Detect effective-date & comment-deadline changes in U.S. federal rules — typed diffs, day deltas, 0–100 urgency score, MCP-ready
+- **Base URL:** https://federal-register-change-diff-api.onrender.com
+- **Swagger docs:** https://federal-register-change-diff-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://federal-register-change-diff-api.onrender.com/openapi.json
+- **Health check:** https://federal-register-change-diff-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/federal-register-change-diff (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/federal-register-change-diff (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/federal-register-change-diff-api
+- **Tags:** federal-register, regulation, rulemaking, compliance, effective-date, comment-deadline, rin, docket, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| GET | `/v1/changes` | `federal_register_changes` | Recent Federal Register changes ranked by compliance urgency |
+| GET | `/v1/rin-timeline` | `rin_change_timeline` | Document timeline and change diffs for one RIN |
+| GET | `/v1/deadlines` | `regulatory_deadline_radar` | Upcoming effective dates and comment deadlines |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=30&limit=10" \
+  -H "Authorization: Bearer $API_MARKET_KEY"
+```
+
+---
+
+## 5. USAspending Federal Contract Recompete Radar API
+
+- **Slug:** `usaspending-recompete-radar`
+- **Category:** Business / GovCon Intelligence
+- **One-liner:** Find US federal contracts expiring in 30–180 days — recompete_score 0–100, incumbent, agency, next action.
+- **Tagline:** Find US federal contracts expiring in 30–180 days — recompete_score 0–100, incumbent, agency, next action, MCP-ready
+- **Base URL:** https://usaspending-recompete-radar-api.onrender.com
+- **Swagger docs:** https://usaspending-recompete-radar-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://usaspending-recompete-radar-api.onrender.com/openapi.json
+- **Health check:** https://usaspending-recompete-radar-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/usaspending-recompete-radar (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/usaspending-recompete-radar (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/usaspending-recompete-radar-api
+- **Tags:** usaspending, federal-contracts, govcon, recompete, procurement, incumbent, naics, bid-intelligence, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| POST | `/v1/recompetes` | `recompete_radar` | Ranked recompete leads expiring inside the window |
+| POST | `/v1/agency-pipeline` | `agency_recompete_pipeline` | Expiring contract value grouped by awarding agency or sub-agency |
+| POST | `/v1/incumbent-exposure` | `incumbent_recompete_exposure` | Incumbents ranked by contract value expiring inside the window |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -X POST "https://usaspending-recompete-radar-api.onrender.com/v1/recompetes" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $API_MARKET_KEY" \
+  -d '{"limit": 10}'
+```
+
+---
+
+## 6. SEC EDGAR 8-K Material Event & Risk Signal API
+
+- **Slug:** `sec-8k-signals`
+- **Category:** Finance / SEC Data
+- **One-liner:** Score U.S. public companies' SEC Form 8-K filings: item-based 0–100 severity score, alert level, event category.
+- **Tagline:** Score any U.S. public company's Form 8-K filings (cyber incidents, executive changes, restatements) into an alert-ready 0–100 risk signal — MCP-ready
+- **Base URL:** https://sec-8k-signals-api.onrender.com
+- **Swagger docs:** https://sec-8k-signals-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://sec-8k-signals-api.onrender.com/openapi.json
+- **Health check:** https://sec-8k-signals-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/sec-8k-signals (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/sec-8k-signals (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/sec-8k-signals-api
+- **Tags:** sec, edgar, 8-k, filings, material-events, risk-signals, cyber-incident, item-1.05, item-5.02, executive-changes, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| POST | `/v1/company-events` | `company_8k_events` | Scored Form 8-K events for one company (ticker or CIK) |
+| POST | `/v1/cyber-incidents` | `cyber_incident_8k_events` | Item 1.05 material cybersecurity incident 8-K filings (company or market-wide) |
+| POST | `/v1/executive-changes` | `executive_change_8k_events` | Item 5.02 officer/director change 8-K filings (company or market-wide) |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -X POST "https://sec-8k-signals-api.onrender.com/v1/company-events" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $API_MARKET_KEY" \
+  -d '{"ticker": "AAPL", "days": 730, "limit": 10}'
+```
+
+---
+
+## 7. ClinicalTrials.gov Sponsor Compliance & Delay Radar API
+
+- **Slug:** `clinical-trials-radar`
+- **Category:** Health / Clinical Trials Data
+- **One-liner:** Find clinical trials with overdue results on ClinicalTrials.gov and score sponsor compliance risk (0–100).
+- **Tagline:** Catch clinical trials with overdue results — FDAAA 801 signals, D-day/overdue days, 0–100 sponsor compliance risk, MCP-ready
+- **Base URL:** https://clinical-trials-radar-api.onrender.com
+- **Swagger docs:** https://clinical-trials-radar-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://clinical-trials-radar-api.onrender.com/openapi.json
+- **Health check:** https://clinical-trials-radar-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/clinical-trials-radar (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/clinical-trials-radar (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/clinical-trials-radar-api
+- **Tags:** clinicaltrials.gov, clinical-trials, fdaaa-801, results-reporting, compliance, pharma, biotech, sponsor, overdue, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| GET | `/v1/overdue-results` | `overdue_results_radar` | Overdue clinical-trial results ranked by delay risk (FDAAA 801 signal) |
+| GET | `/v1/sponsor-risk` | `sponsor_compliance_risk` | Sponsor-level compliance_risk_score (0-100) and overdue study list |
+| GET | `/v1/upcoming-completions` | `upcoming_completion_radar` | D-day calendar: upcoming primary completions and results deadlines |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?limit=10" \
+  -H "Authorization: Bearer $API_MARKET_KEY"
+```
+
+---
+
+## 8. US Sanctions & OFAC SDN Screening API
+
+- **Slug:** `ofac-sanctions-screening`
+- **Category:** Finance / Compliance
+- **One-liner:** Fuzzy-screen names, crypto wallets, IMOs and vessels against the official OFAC SDN list: 0–100 score, decision.
+- **Tagline:** Fuzzy-screen people, companies, vessels, aircraft and crypto wallets against the official U.S. Treasury OFAC SDN list — 0–100 match score, instant decision, MCP-ready
+- **Base URL:** https://ofac-sanctions-screening-api.onrender.com
+- **Swagger docs:** https://ofac-sanctions-screening-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://ofac-sanctions-screening-api.onrender.com/openapi.json
+- **Health check:** https://ofac-sanctions-screening-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/ofac-sanctions-screening (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/ofac-sanctions-screening (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/ofac-sanctions-screening-api
+- **Tags:** ofac, sdn, sanctions, sanctions-screening, aml, kyc, compliance, treasury, fuzzy-matching, crypto-address, vessel, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| POST | `/v1/screen` | `ofac_screen` | Screen one name against the OFAC SDN list |
+| POST | `/v1/batch-screen` | `ofac_batch_screen` | Screen up to 50 names against the OFAC SDN list in one call |
+| GET | `/v1/programs` | `ofac_programs` | OFAC sanctions programs with entry counts and SDN list metadata |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -X POST "https://ofac-sanctions-screening-api.onrender.com/v1/screen" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $API_MARKET_KEY" \
+  -d '{"name": "Vladimir Putin"}'
+```
+
+---
+
+## 9. US Supply-Chain Disruption & Hazard Alert API
+
+- **Slug:** `supply-chain-hazard`
+- **Category:** Logistics & Supply Chain
+- **One-liner:** Score any US facility's supply-chain disruption risk (0–100) from live NWS alerts and USGS earthquakes.
+- **Tagline:** Live NWS weather alerts + USGS earthquakes → one 0–100 disruption risk score and a HALT/REROUTE/MONITOR/NORMAL action for any facility
+- **Base URL:** https://supply-chain-hazard-api.onrender.com
+- **Swagger docs:** https://supply-chain-hazard-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://supply-chain-hazard-api.onrender.com/openapi.json
+- **Health check:** https://supply-chain-hazard-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/supply-chain-hazard (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/supply-chain-hazard (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/supply-chain-hazard-api
+- **Tags:** supply-chain, logistics, risk-score, weather-alerts, nws, noaa, usgs, earthquake, warehouse, data-center, disruption, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| GET | `/v1/facility-risk` | `facility_disruption_risk` | Facility disruption_risk_score (0-100) and operational_action |
+| GET | `/v1/alerts` | `active_hazard_alerts` | Active NWS/NOAA hazard alerts (scored, filterable) |
+| GET | `/v1/earthquakes` | `recent_earthquakes` | Recent USGS earthquakes (radius or state) with distance and risk points |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -s "https://supply-chain-hazard-api.onrender.com/v1/facility-risk?lat=37.7749&lon=-122.4194&radius_km=200&min_magnitude=2.5&name=SF%20DC-01" \
+  -H "Authorization: Bearer $API_MARKET_KEY"
+```
+
+---
+
+## 10. Stack EOL & Deprecation Risk Radar API
+
+- **Slug:** `stack-eol-radar`
+- **Category:** Developer Tools / DevOps
+- **One-liner:** Audit a tech stack for EOL risk: 0–100 score, typed status, upgrade target, CI/CD gate.
+- **Tagline:** Audit any tech stack for EOL risk — 0–100 score, typed status, upgrade target, CI/CD gate, MCP-ready
+- **Base URL:** https://stack-eol-risk-radar-api.onrender.com
+- **Swagger docs:** https://stack-eol-risk-radar-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://stack-eol-risk-radar-api.onrender.com/openapi.json
+- **Health check:** https://stack-eol-risk-radar-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/stack-eol-radar (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/stack-eol-radar (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/stack-eol-risk-radar-api
+- **Tags:** end-of-life, eol, deprecation, tech-stack-audit, devops, sre, security, compliance, lifecycle, upgrade, kubernetes, python, nodejs, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| GET | `/v1/product-status` | `stack_eol_product_status` | EOL risk and upgrade target for one product@version |
+| GET | `/v1/audit-stack` | `stack_eol_audit` | Batch stack EOL audit with CI/CD gate |
+| GET | `/v1/upcoming-eols` | `stack_eol_upcoming` | Cycles reaching end-of-life within the next N days |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -s "https://stack-eol-risk-radar-api.onrender.com/v1/product-status?product=python&version=3.9.18" \
+  -H "Authorization: Bearer $API_MARKET_KEY"
+```
+
+---
+
+## 11. Domain & Email Trust Posture Audit API
+
+- **Slug:** `domain-trust-radar`
+- **Category:** Security / Domain Intelligence
+- **One-liner:** Domain trust audit: SPF/DMARC/MX/BIMI, CAA, DNSSEC, RDAP expiry, TLS certs — 0–100 score, issues, CI gate.
+- **Tagline:** Audit any domain's email spoofing defenses, DNS security, registration and TLS in one call — 0–100 score, CI gate, MCP-ready
+- **Base URL:** https://domain-trust-radar-api.onrender.com
+- **Swagger docs:** https://domain-trust-radar-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://domain-trust-radar-api.onrender.com/openapi.json
+- **Health check:** https://domain-trust-radar-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/domain-trust-radar (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/domain-trust-radar (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/domain-trust-radar-api
+- **Tags:** domain-audit, email-security, spf, dmarc, bimi, mx, dkim, caa, dnssec, rdap, certificate-transparency, tls, spoofing, phishing, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| GET | `/v1/domain-audit` | `domain_trust_audit` | Full domain trust posture audit (email auth, DNS security, registration, TLS) |
+| GET | `/v1/batch-audit` | `domain_trust_batch_audit` | Batch audit up to 20 domains, risk-ranked, with a CI/CD gate |
+| GET | `/v1/email-auth-check` | `domain_email_auth_check` | Fast SPF / DMARC / MX / BIMI spoofing-defense check for one domain |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -s "https://domain-trust-radar-api.onrender.com/v1/domain-audit?domain=github.com&as_of=2026-12-23" \
+  -H "Authorization: Bearer $API_MARKET_KEY"
+```
+
+---
+
+## 12. Open-Source License Compliance & Copyleft Risk Audit API
+
+- **Slug:** `oss-license-compliance`
+- **Category:** Developer Tools / Compliance
+- **One-liner:** Audit open-source licenses: 0–100 copyleft risk score, category, commercial-safe verdict, obligations, CI gate, transitive scan.
+- **Tagline:** Audit any open-source package for license risk — category, 0–100 score, commercial-safe verdict, obligations, CI gate, transitive scan
+- **Base URL:** https://oss-license-compliance-api.onrender.com
+- **Swagger docs:** https://oss-license-compliance-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://oss-license-compliance-api.onrender.com/openapi.json
+- **Health check:** https://oss-license-compliance-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/oss-license-compliance (In Review; preview 404 via curl until approved)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/oss-license-compliance (auto-generated; HTTP 404 until API.market approval)
+- **GitHub:** https://github.com/tehygh-hue/oss-license-compliance-api
+- **Tags:** license-compliance, open-source-license, copyleft, gpl, agpl, spdx, license-audit, sbom, commercial-safe, dependencies, npm, pypi, maven, cargo, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| GET | `/v1/license-check` | `oss_license_check` | License category, copyleft risk score and obligations for one package version |
+| GET | `/v1/audit-dependencies` | `oss_license_audit` | Batch dependency license audit with a CI/CD gate |
+| GET | `/v1/transitive-scan` | `oss_transitive_license_scan` | Scan a package's dependency tree for copyleft and unknown licenses |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -s "https://oss-license-compliance-api.onrender.com/v1/license-check?ecosystem=npm&package=express&version=4.19.2" \
+  -H "Authorization: Bearer $API_MARKET_KEY"
+```
+
+---
+
+# Part 2 — Apify Actors (5)
+
+## A1. Mastodon Scraper — Hashtags, Accounts, Trends & Fediverse Monitor
+
+- **Apify Store:** https://apify.com/ecru_jaguar/mastodon-fediverse-monitor
+- **Apify actor:** `ecru_jaguar/mastodon-fediverse-monitor`
+- **GitHub:** https://github.com/tehygh-hue/mastodon-fediverse-monitor
+- **Description:** Extract public Mastodon / Fediverse posts by hashtag, account, trending or instance timeline into one clean JSON schema.
+- **Pricing (PPE):** $0.005 / run + $0.0009 / item ($0.90 / 1,000 results)
+- **Tags:** mastodon, fediverse, social-listening, scraper, hashtag, trends, only-new
+
+Sample run:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/ecru_jaguar~mastodon-fediverse-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"hashtags": ["ai", "python"], "onlyNew": true}'
+```
+
+Sample input:
+
+```json
+{"hashtags": ["ai", "python"], "onlyNew": true}
+```
+
+---
+
+## A2. US Recall Monitor — FDA (openFDA) + CPSC + NHTSA Unified Recall Feed
+
+- **Apify Store:** https://apify.com/ecru_jaguar/us-recall-monitor
+- **Apify actor:** `ecru_jaguar/us-recall-monitor`
+- **GitHub:** https://github.com/tehygh-hue/us-recall-monitor
+- **Description:** One normalized recall feed from five official free government sources: FDA food/drug/device, CPSC, and NHTSA.
+- **Pricing (PPE):** $0.002 / run + $0.0018 / recall ($1.80 / 1,000 results)
+- **Tags:** recall, fda, openfda, cpsc, nhtsa, compliance, monitoring, only-new
+
+Sample run:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/ecru_jaguar~us-recall-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"sources": ["openfda_food", "cpsc", "nhtsa"], "onlyNew": true}'
+```
+
+Sample input:
+
+```json
+{"sources": ["openfda_food", "cpsc", "nhtsa"], "onlyNew": true}
+```
+
+---
+
+## A3. Hacker News Monitor — Official HN API Feeds, Keyword Search & Comments
+
+- **Apify Store:** https://apify.com/ecru_jaguar/apify-hacker-news-monitor
+- **Apify actor:** `ecru_jaguar/apify-hacker-news-monitor`
+- **GitHub:** https://github.com/tehygh-hue/apify-hacker-news-monitor
+- **Description:** Monitor Hacker News with official key-free APIs: Firebase feeds + Algolia search, filters, top comments and only-new state.
+- **Pricing (PPE):** $0.003 / run + $0.0008 / item ($0.80 / 1,000 results)
+- **Tags:** hacker-news, hn, monitoring, algolia, keyword-search, only-new
+
+Sample run:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/ecru_jaguar~apify-hacker-news-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"sources": ["top", "search"], "searchQueries": ["AI agent"], "onlyNew": true}'
+```
+
+Sample input:
+
+```json
+{"sources": ["top", "search"], "searchQueries": ["AI agent"], "onlyNew": true}
+```
+
+---
+
+## A4. Research Paper Monitor — arXiv + PubMed Unified Search & Only-New Alerts
+
+- **Apify Store:** https://apify.com/ecru_jaguar/research-paper-monitor
+- **Apify actor:** `ecru_jaguar/research-paper-monitor`
+- **GitHub:** https://github.com/tehygh-hue/research-paper-monitor
+- **Description:** arXiv + PubMed in one run, 24-field normalized schema, cross-source de-duplication and incremental only-new alerts.
+- **Pricing (PPE):** $0.003 / run + $0.001 / paper ($1.00 / 1,000 results)
+- **Tags:** arxiv, pubmed, research, papers, monitoring, deduplication, only-new
+
+Sample run:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/ecru_jaguar~research-paper-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"searchQueries": ["large language model"], "sources": ["arxiv", "pubmed"], "lookbackHours": 168, "onlyNew": true}'
+```
+
+Sample input:
+
+```json
+{"searchQueries": ["large language model"], "sources": ["arxiv", "pubmed"], "lookbackHours": 168, "onlyNew": true}
+```
+
+---
+
+## A5. Federal Register Change Monitor — Effective-Date Diffs, Comment Deadlines & Delay/Correction Alerts
+
+- **Apify Store:** https://apify.com/ecru_jaguar/federal-register-change-monitor
+- **Apify actor:** `ecru_jaguar/federal-register-change-monitor`
+- **GitHub:** https://github.com/tehygh-hue/federal-register-change-monitor
+- **Description:** Diff Federal Register rulemakings over time: effective-date moves, comment deadlines, delays, corrections and withdrawals.
+- **Pricing (PPE):** $0.003 / run + $0.0015 / document ($1.50 / 1,000 results)
+- **Tags:** federal-register, regulation, change-detection, effective-date, comment-deadline, monitoring, only-new
+
+Sample run:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/ecru_jaguar~federal-register-change-monitor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"trackChanges": true, "significantOnly": true, "lookbackHours": 168}'
+```
+
+Sample input:
+
+```json
+{"trackChanges": true, "significantOnly": true, "lookbackHours": 168}
+```
+
+---
+
+# Part 3 — MCP Servers (2)
+
+## M1. Pipedream → n8n Migration MCP
+
+- **Package:** `@tehygh/pipedream-n8n-mcp`
+- **Description:** MCP server that exposes Pipedream→n8n audit, convert, diff and migration facts as AI-agent tools against the live Workflow Refugee API.
+- **Upstream:** https://workflow-refugee-audit-api.onrender.com
+- **Tools:** `audit_pipedream_workflow`, `convert_pipedream_to_n8n`, `diff_pipedream_to_n8n`, `check_workflow_audit_api_health`, `pipedream_migration_facts`
+- **Install (stdio):** `npx -y @tehygh/pipedream-n8n-mcp`
+- **Streamable HTTP:** `MCP_TRANSPORT=http PORT=3000 npx -y @tehygh/pipedream-n8n-mcp` (POST /mcp, GET /health)
+- **Status:** Source built & tested (smoke 24/24, unit 19/19). npm publish and GitHub push pending — `npx` returns 404 until published.
+
+---
+
+## M2. US Regulatory & Recall Monitor MCP
+
+- **Package:** `@tehygh/regulatory-recall-mcp`
+- **Description:** MCP server for Federal Register search/change tracking and US recall search (FDA openFDA + CPSC + NHTSA) on keyless official APIs.
+- **Upstream:** FDA openFDA · CPSC · NHTSA · FederalRegister.gov (keyless official APIs)
+- **Tools:** `search_federal_register_documents`, `get_federal_register_document`, `track_federal_register_changes`, `search_us_recalls`, `get_premium_monitors`
+- **Install (stdio):** `npx -y @tehygh/regulatory-recall-mcp`
+- **Streamable HTTP:** `MCP_TRANSPORT=http PORT=3000 npx -y @tehygh/regulatory-recall-mcp` (POST /mcp, GET /health)
+- **Status:** Source built & tested (smoke 24/24, unit 19/19). npm publish and GitHub push pending — `npx` returns 404 until published.
+
+---
+
+# Part 4 — Automation tools & packs (2)
+
+## T1. Pipedream → n8n Migration Kit (free browser tool + batch converter)
+
+- **Description:** Free, 100% in-browser analyzer/converter for Pipedream Workflows exports (project_export ZIP, GitHub Sync ZIP, workflow JSON) → n8n workflow JSON. No upload, no cookies, works offline.
+- **Live site:** https://tehygh-hue.github.io/pipedream-to-n8n/
+- **GitHub:** https://github.com/tehygh-hue/pipedream-to-n8n
+- **$9** (1–10 workflows): https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10
+- **$19** (11–50 workflows): https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50
+- **$29** (Unlimited): https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited
+- **Tags:** pipedream, n8n, migration, converter, browser-tool, offline
+
+---
+
+## T2. Compliance & Change-Alert — n8n Workflow Pack (free starter + Pro 12 workflows)
+
+- **Description:** 2 free n8n workflows (Federal Register daily digest, US recall alerts) plus 10 Pro workflows wired to live Apify Actors and REST APIs for Slack / email / webhook alerts.
+- **GitHub:** https://github.com/tehygh-hue/n8n-change-alert-pack
+- **Note:** Pro pack ($19) and Agency License ($49) are being published on Gumroad (links not live yet). Free starter workflows are on GitHub.
+- **Tags:** n8n, workflow, compliance, federal-register, recall, slack, automation
+
+---
+
+# Status & honest limits
+
+- Render free tier: services sleep after ~15 min idle; first request can take 30–60 s (HTTP 502 may occur on the first attempt — retry once).
+- API.market: every listing is In Review as of 2026-12-23. The store preview URL returns 404 to curl, and the MCP endpoint returns 404 `-32001 No API is served at ...` until approval. Gateway routes exist (`/api/v1/workflowrefugee/{slug}/...` responds 400 without an API.market key).
+- MCP servers: built, unit-tested (19/19) and protocol smoke-tested (24/24) on 2026-12-23; npm registry returns 404 for both packages until published.
+- No API keys, payment data, private emails or internal paths are published here.
+

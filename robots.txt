@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tehygh-hue.github.io/b2b-api-mcp-hub/sitemap.xml
