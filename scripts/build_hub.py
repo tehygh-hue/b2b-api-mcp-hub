@@ -221,8 +221,10 @@ MCP_SERVERS = [
         "upstream": "https://workflow-refugee-audit-api.onrender.com",
         "tools": ["audit_pipedream_workflow", "convert_pipedream_to_n8n", "diff_pipedream_to_n8n",
                   "check_workflow_audit_api_health", "pipedream_migration_facts"],
-        "status": "Source built & tested (smoke 24/24, unit 19/19). npm publish and GitHub push pending — `npx` returns 404 until published.",
-        "github": None,
+        "status": "GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/pipedream-n8n-mcp` (npm `@tehygh/pipedream-n8n-mcp` returns 404 until published).",
+        "github": "https://github.com/tehygh-hue/pipedream-n8n-mcp",
+        "glama": "https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp",
+        "install": "npx -y github:tehygh-hue/pipedream-n8n-mcp",
     },
     {
         "id": "regulatory-recall-mcp", "package": "@tehygh/regulatory-recall-mcp",
@@ -231,8 +233,10 @@ MCP_SERVERS = [
         "upstream": "FDA openFDA · CPSC · NHTSA · FederalRegister.gov (keyless official APIs)",
         "tools": ["search_federal_register_documents", "get_federal_register_document",
                   "track_federal_register_changes", "search_us_recalls", "get_premium_monitors"],
-        "status": "Source built & tested (smoke 24/24, unit 19/19). npm publish and GitHub push pending — `npx` returns 404 until published.",
-        "github": None,
+        "status": "GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/regulatory-recall-mcp` (npm `@tehygh/regulatory-recall-mcp` returns 404 until published).",
+        "github": "https://github.com/tehygh-hue/regulatory-recall-mcp",
+        "glama": "https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp",
+        "install": "npx -y github:tehygh-hue/regulatory-recall-mcp",
     },
 ]
 
@@ -359,6 +363,7 @@ def actor_record(ac: dict) -> dict:
 
 
 def mcp_record(m: dict) -> dict:
+    install = m.get("install") or f"npx -y {m['package']}"
     return {
         "type": "mcp",
         "id": m["id"],
@@ -367,10 +372,12 @@ def mcp_record(m: dict) -> dict:
         "description": m["short"],
         "tools": m["tools"],
         "upstream": m["upstream"],
-        "install": f"npx -y {m['package']}",
-        "httpMode": f"MCP_TRANSPORT=http PORT=3000 npx -y {m['package']}",
+        "install": install,
+        "npmInstall": f"npx -y {m['package']}",
+        "httpMode": f"MCP_TRANSPORT=http PORT=3000 {install}",
         "status": m["status"],
         "githubURL": m["github"],
+        "glamaURL": m.get("glama"),
         "searchText": " ".join([m["name"], m["short"], m["package"], " ".join(m["tools"]), "mcp server"]).lower(),
     }
 
@@ -736,17 +743,19 @@ __JSONLD__
         '</div>';
       h += codeBlock(it.id + "-curl", it.curl, "Run synchronously via Apify API (needs $APIFY_TOKEN) · input: " + JSON.stringify(it.sampleInput));
     } else if (it.type === "mcp") {
-      badges += badge("npm publish pending", "pending");
+      badges += badge("GitHub · public", "live") + badge("Glama · claimed", "live") + badge("npm publish pending", "pending");
       h += '<div class="card-head"><h2>' + esc(it.name) + '</h2><div class="badges">' + badges + '</div></div>';
       h += '<p class="desc">' + esc(it.description) + '</p>';
       h += '<div class="section-label">Tools (' + it.tools.length + ')</div><ul class="tools">' + it.tools.map(function(t){return '<li><code>' + esc(t) + '</code></li>';}).join('') + '</ul>';
       h += '<div class="section-label">Install</div>' +
-        '<div class="plans"><div class="plan"><div class="pname">Package</div><div class="pq"><code>' + esc(it.package) + '</code></div><div class="pn">Upstream: ' + esc(it.upstream) + '</div></div></div>';
+        '<div class="plans"><div class="plan"><div class="pname">Install from GitHub (works now)</div><div class="pq"><code>' + esc(it.install) + '</code></div><div class="pn">npm <code>' + esc(it.package) + '</code> pending · Upstream: ' + esc(it.upstream) + '</div></div></div>';
       h += '<div class="actions">' +
-        '<button type="button" class="btn primary" data-copy="' + esc(it.id) + '-cmd">Copy install command</button>' +
+        '<a class="btn primary" href="' + esc(it.glamaURL) + '" rel="noopener" target="_blank">Glama listing</a>' +
+        '<a class="btn" href="' + esc(it.githubURL) + '" rel="noopener" target="_blank">GitHub</a>' +
+        '<button type="button" class="btn" data-copy="' + esc(it.id) + '-cmd">Copy install command</button>' +
         '<button type="button" class="btn ghost" data-copy-text="' + esc(it.httpMode) + '">Copy HTTP mode</button>' +
         '</div>';
-      h += codeBlock(it.id + "-cmd", it.install + "\n\n# Streamable HTTP (stateless): POST /mcp, GET /health\n" + it.httpMode, "npx install command (stdio + Streamable HTTP)");
+      h += codeBlock(it.id + "-cmd", it.install + "\n\n# After npm publish: " + it.npmInstall + "\n\n# Streamable HTTP (stateless): POST /mcp, GET /health\n" + it.httpMode, "npx install command (stdio + Streamable HTTP)");
       h += '<div class="note">' + esc(it.status) + '</div>';
     } else {
       badges += badge(it.siteURL ? "Web tool · live" : "GitHub · live", "live");
@@ -865,8 +874,9 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
     lines += ["", "## MCP Servers (2)", ""]
     for r in mcp_recs:
         lines.append(
-            f"- {r['name']} (`{r['package']}`): {r['description']} "
-            f"Tools: {', '.join(r['tools'])}. Install: `{r['install']}`. Status: npm publish pending."
+            f"- [{r['name']}]({r['glamaURL']}): {r['description']} "
+            f"Tools: {', '.join(r['tools'])}. Install from GitHub: `{r['install']}` (npm `{r['package']}` pending: `{r['npmInstall']}`). "
+            f"Glama: {r['glamaURL']} · GitHub: {r['githubURL']} · Status: GitHub public, Glama claimed (score C), npm publish pending."
         )
     lines += ["", "## Automation Tools & Packs (2)", ""]
     for r in auto_recs:
@@ -882,7 +892,7 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
         "",
         "- All 12 B2B APIs are live on Render free tier (FastAPI, Swagger at /docs, OpenAPI at /openapi.json). Idle instances sleep after ~15 min; first call can take 30–60 s.",
         "- API.market listings are submitted and In Review. Store preview URLs return HTTP 404 to curl and auto-generated MCP endpoints return HTTP 404 (-32001) until each listing is approved.",
-        "- The 2 MCP servers are built and tested locally (smoke 24/24, unit 19/19); npm publish and GitHub repo push are pending.",
+        "- The 2 MCP servers are public on GitHub and claimed on Glama (release 1.0.0, quality score C). npm publish is pending, so install from GitHub: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`.",
         "",
     ]
     return "\n".join(lines)
@@ -961,11 +971,14 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
         out += [
             f"## M{i}. {r['name']}",
             "",
-            f"- **Package:** `{r['package']}`",
+            f"- **Package:** `{r['package']}` (npm publish pending; 404 on npmjs.com)",
             f"- **Description:** {r['description']}",
             f"- **Upstream:** {r['upstream']}",
             f"- **Tools:** {', '.join('`' + t + '`' for t in r['tools'])}",
-            f"- **Install (stdio):** `{r['install']}`",
+            f"- **Install from GitHub (works now):** `{r['install']}`",
+            f"- **Install after npm publish:** `{r['npmInstall']}`",
+            f"- **Glama listing (claimed, quality score C):** {r['glamaURL']}",
+            f"- **GitHub:** {r['githubURL']}",
             f"- **Streamable HTTP:** `{r['httpMode']}` (POST /mcp, GET /health)",
             f"- **Status:** {r['status']}",
             "",
@@ -1036,7 +1049,8 @@ def build_apis_json(api_recs, actor_recs, mcp_recs, auto_recs) -> dict:
             {
                 "id": r["id"], "name": r["name"], "package": r["package"], "description": r["description"],
                 "tools": r["tools"], "upstream": r["upstream"], "install": r["install"],
-                "httpMode": r["httpMode"], "status": r["status"], "github": r["githubURL"],
+                "npmInstall": r["npmInstall"], "httpMode": r["httpMode"], "status": r["status"],
+                "github": r["githubURL"], "glama": r["glamaURL"],
             } for r in mcp_recs
         ],
         "automation": [
@@ -1113,19 +1127,24 @@ def _static_card(it: dict) -> str:
         h.append(_static_code_block(it["id"] + "-curl", it["curl"],
                                     "Run synchronously via Apify API (needs $APIFY_TOKEN) · input: " + json.dumps(it["sampleInput"], ensure_ascii=False)))
     elif t == "mcp":
-        badges += '<span class="badge pending">npm publish pending</span>'
+        badges += ('<span class="badge live">GitHub · public</span>'
+                   '<span class="badge live">Glama · claimed</span>'
+                   '<span class="badge pending">npm publish pending</span>')
         h.append(f'<div class="card-head"><h2>{_esc(it["name"])}</h2><div class="badges">{badges}</div></div>')
         h.append(f'<p class="desc">{_esc(it["description"])}</p>')
         h.append(f'<div class="section-label">Tools ({len(it["tools"])})</div><ul class="tools">' +
                  "".join(f'<li><code>{_esc(x)}</code></li>' for x in it["tools"]) + '</ul>')
         h.append('<div class="section-label">Install</div><div class="plans"><div class="plan">'
-                 f'<div class="pname">Package</div><div class="pq"><code>{_esc(it["package"])}</code></div>'
-                 f'<div class="pn">Upstream: {_esc(it["upstream"])}</div></div></div>')
+                 f'<div class="pname">Install from GitHub (works now)</div><div class="pq"><code>{_esc(it["install"])}</code></div>'
+                 f'<div class="pn">npm <code>{_esc(it["package"])}</code> pending · Upstream: {_esc(it["upstream"])}</div></div></div>')
         h.append('<div class="actions">'
-                 f'<button type="button" class="btn primary" data-copy="{_esc(it["id"])}-cmd">Copy install command</button>'
+                 f'<a class="btn primary" href="{_esc(it["glamaURL"])}" rel="noopener" target="_blank">Glama listing</a>'
+                 f'<a class="btn" href="{_esc(it["githubURL"])}" rel="noopener" target="_blank">GitHub</a>'
+                 f'<button type="button" class="btn" data-copy="{_esc(it["id"])}-cmd">Copy install command</button>'
                  f'<button type="button" class="btn ghost" data-copy-text="{_esc(it["httpMode"])}">Copy HTTP mode</button></div>')
         h.append(_static_code_block(it["id"] + "-cmd",
-                                    it["install"] + "\n\n# Streamable HTTP (stateless): POST /mcp, GET /health\n" + it["httpMode"],
+                                    it["install"] + "\n\n# After npm publish: " + it["npmInstall"] +
+                                    "\n\n# Streamable HTTP (stateless): POST /mcp, GET /health\n" + it["httpMode"],
                                     "npx install command (stdio + Streamable HTTP)"))
         h.append(f'<div class="note">{_esc(it["status"])}</div>')
     else:

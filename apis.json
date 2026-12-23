@@ -1260,10 +1260,12 @@
         "pipedream_migration_facts"
       ],
       "upstream": "https://workflow-refugee-audit-api.onrender.com",
-      "install": "npx -y @tehygh/pipedream-n8n-mcp",
-      "httpMode": "MCP_TRANSPORT=http PORT=3000 npx -y @tehygh/pipedream-n8n-mcp",
-      "status": "Source built & tested (smoke 24/24, unit 19/19). npm publish and GitHub push pending — `npx` returns 404 until published.",
-      "github": null
+      "install": "npx -y github:tehygh-hue/pipedream-n8n-mcp",
+      "npmInstall": "npx -y @tehygh/pipedream-n8n-mcp",
+      "httpMode": "MCP_TRANSPORT=http PORT=3000 npx -y github:tehygh-hue/pipedream-n8n-mcp",
+      "status": "GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/pipedream-n8n-mcp` (npm `@tehygh/pipedream-n8n-mcp` returns 404 until published).",
+      "github": "https://github.com/tehygh-hue/pipedream-n8n-mcp",
+      "glama": "https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp"
     },
     {
       "id": "regulatory-recall-mcp",
@@ -1278,10 +1280,12 @@
         "get_premium_monitors"
       ],
       "upstream": "FDA openFDA · CPSC · NHTSA · FederalRegister.gov (keyless official APIs)",
-      "install": "npx -y @tehygh/regulatory-recall-mcp",
-      "httpMode": "MCP_TRANSPORT=http PORT=3000 npx -y @tehygh/regulatory-recall-mcp",
-      "status": "Source built & tested (smoke 24/24, unit 19/19). npm publish and GitHub push pending — `npx` returns 404 until published.",
-      "github": null
+      "install": "npx -y github:tehygh-hue/regulatory-recall-mcp",
+      "npmInstall": "npx -y @tehygh/regulatory-recall-mcp",
+      "httpMode": "MCP_TRANSPORT=http PORT=3000 npx -y github:tehygh-hue/regulatory-recall-mcp",
+      "status": "GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/regulatory-recall-mcp` (npm `@tehygh/regulatory-recall-mcp` returns 404 until published).",
+      "github": "https://github.com/tehygh-hue/regulatory-recall-mcp",
+      "glama": "https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp"
     }
   ],
   "automation": [

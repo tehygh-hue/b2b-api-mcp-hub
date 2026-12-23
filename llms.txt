@@ -33,8 +33,8 @@
 
 ## MCP Servers (2)
 
-- Pipedream → n8n Migration MCP (`@tehygh/pipedream-n8n-mcp`): MCP server that exposes Pipedream→n8n audit, convert, diff and migration facts as AI-agent tools against the live Workflow Refugee API. Tools: audit_pipedream_workflow, convert_pipedream_to_n8n, diff_pipedream_to_n8n, check_workflow_audit_api_health, pipedream_migration_facts. Install: `npx -y @tehygh/pipedream-n8n-mcp`. Status: npm publish pending.
-- US Regulatory & Recall Monitor MCP (`@tehygh/regulatory-recall-mcp`): MCP server for Federal Register search/change tracking and US recall search (FDA openFDA + CPSC + NHTSA) on keyless official APIs. Tools: search_federal_register_documents, get_federal_register_document, track_federal_register_changes, search_us_recalls, get_premium_monitors. Install: `npx -y @tehygh/regulatory-recall-mcp`. Status: npm publish pending.
+- [Pipedream → n8n Migration MCP](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp): MCP server that exposes Pipedream→n8n audit, convert, diff and migration facts as AI-agent tools against the live Workflow Refugee API. Tools: audit_pipedream_workflow, convert_pipedream_to_n8n, diff_pipedream_to_n8n, check_workflow_audit_api_health, pipedream_migration_facts. Install from GitHub: `npx -y github:tehygh-hue/pipedream-n8n-mcp` (npm `@tehygh/pipedream-n8n-mcp` pending: `npx -y @tehygh/pipedream-n8n-mcp`). Glama: https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp · GitHub: https://github.com/tehygh-hue/pipedream-n8n-mcp · Status: GitHub public, Glama claimed (score C), npm publish pending.
+- [US Regulatory & Recall Monitor MCP](https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp): MCP server for Federal Register search/change tracking and US recall search (FDA openFDA + CPSC + NHTSA) on keyless official APIs. Tools: search_federal_register_documents, get_federal_register_document, track_federal_register_changes, search_us_recalls, get_premium_monitors. Install from GitHub: `npx -y github:tehygh-hue/regulatory-recall-mcp` (npm `@tehygh/regulatory-recall-mcp` pending: `npx -y @tehygh/regulatory-recall-mcp`). Glama: https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp · GitHub: https://github.com/tehygh-hue/regulatory-recall-mcp · Status: GitHub public, Glama claimed (score C), npm publish pending.
 
 ## Automation Tools & Packs (2)
 
@@ -45,5 +45,5 @@
 
 - All 12 B2B APIs are live on Render free tier (FastAPI, Swagger at /docs, OpenAPI at /openapi.json). Idle instances sleep after ~15 min; first call can take 30–60 s.
 - API.market listings are submitted and In Review. Store preview URLs return HTTP 404 to curl and auto-generated MCP endpoints return HTTP 404 (-32001) until each listing is approved.
-- The 2 MCP servers are built and tested locally (smoke 24/24, unit 19/19); npm publish and GitHub repo push are pending.
+- The 2 MCP servers are public on GitHub and claimed on Glama (release 1.0.0, quality score C). npm publish is pending, so install from GitHub: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`.
 

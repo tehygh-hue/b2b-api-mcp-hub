@@ -655,25 +655,31 @@ Sample input:
 
 ## M1. Pipedream → n8n Migration MCP
 
-- **Package:** `@tehygh/pipedream-n8n-mcp`
+- **Package:** `@tehygh/pipedream-n8n-mcp` (npm publish pending; 404 on npmjs.com)
 - **Description:** MCP server that exposes Pipedream→n8n audit, convert, diff and migration facts as AI-agent tools against the live Workflow Refugee API.
 - **Upstream:** https://workflow-refugee-audit-api.onrender.com
 - **Tools:** `audit_pipedream_workflow`, `convert_pipedream_to_n8n`, `diff_pipedream_to_n8n`, `check_workflow_audit_api_health`, `pipedream_migration_facts`
-- **Install (stdio):** `npx -y @tehygh/pipedream-n8n-mcp`
-- **Streamable HTTP:** `MCP_TRANSPORT=http PORT=3000 npx -y @tehygh/pipedream-n8n-mcp` (POST /mcp, GET /health)
-- **Status:** Source built & tested (smoke 24/24, unit 19/19). npm publish and GitHub push pending — `npx` returns 404 until published.
+- **Install from GitHub (works now):** `npx -y github:tehygh-hue/pipedream-n8n-mcp`
+- **Install after npm publish:** `npx -y @tehygh/pipedream-n8n-mcp`
+- **Glama listing (claimed, quality score C):** https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp
+- **GitHub:** https://github.com/tehygh-hue/pipedream-n8n-mcp
+- **Streamable HTTP:** `MCP_TRANSPORT=http PORT=3000 npx -y github:tehygh-hue/pipedream-n8n-mcp` (POST /mcp, GET /health)
+- **Status:** GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/pipedream-n8n-mcp` (npm `@tehygh/pipedream-n8n-mcp` returns 404 until published).
 
 ---
 
 ## M2. US Regulatory & Recall Monitor MCP
 
-- **Package:** `@tehygh/regulatory-recall-mcp`
+- **Package:** `@tehygh/regulatory-recall-mcp` (npm publish pending; 404 on npmjs.com)
 - **Description:** MCP server for Federal Register search/change tracking and US recall search (FDA openFDA + CPSC + NHTSA) on keyless official APIs.
 - **Upstream:** FDA openFDA · CPSC · NHTSA · FederalRegister.gov (keyless official APIs)
 - **Tools:** `search_federal_register_documents`, `get_federal_register_document`, `track_federal_register_changes`, `search_us_recalls`, `get_premium_monitors`
-- **Install (stdio):** `npx -y @tehygh/regulatory-recall-mcp`
-- **Streamable HTTP:** `MCP_TRANSPORT=http PORT=3000 npx -y @tehygh/regulatory-recall-mcp` (POST /mcp, GET /health)
-- **Status:** Source built & tested (smoke 24/24, unit 19/19). npm publish and GitHub push pending — `npx` returns 404 until published.
+- **Install from GitHub (works now):** `npx -y github:tehygh-hue/regulatory-recall-mcp`
+- **Install after npm publish:** `npx -y @tehygh/regulatory-recall-mcp`
+- **Glama listing (claimed, quality score C):** https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp
+- **GitHub:** https://github.com/tehygh-hue/regulatory-recall-mcp
+- **Streamable HTTP:** `MCP_TRANSPORT=http PORT=3000 npx -y github:tehygh-hue/regulatory-recall-mcp` (POST /mcp, GET /health)
+- **Status:** GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/regulatory-recall-mcp` (npm `@tehygh/regulatory-recall-mcp` returns 404 until published).
 
 ---
 
