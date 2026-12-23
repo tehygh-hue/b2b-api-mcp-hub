@@ -695,7 +695,9 @@ Sample input:
 
 - **Description:** 2 free n8n workflows (Federal Register daily digest, US recall alerts) plus 10 Pro workflows wired to live Apify Actors and REST APIs for Slack / email / webhook alerts.
 - **GitHub:** https://github.com/tehygh-hue/n8n-change-alert-pack
-- **Note:** Pro pack ($19) and Agency License ($49) are being published on Gumroad (links not live yet). Free starter workflows are on GitHub.
+- **$0+** (Free starter (2 workflows)): https://tehygh2.gumroad.com/l/n8n-compliance-alert-starter-free
+- **$19** (Pro pack (12 workflows)): https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack
+- **$49** (Agency License): https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack-agency
 - **Tags:** n8n, workflow, compliance, federal-register, recall, slack, automation
 
 ---

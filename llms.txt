@@ -39,7 +39,7 @@
 ## Automation Tools & Packs (2)
 
 - [Pipedream → n8n Migration Kit (free browser tool + batch converter)](https://tehygh-hue.github.io/pipedream-to-n8n/): Free, 100% in-browser analyzer/converter for Pipedream Workflows exports (project_export ZIP, GitHub Sync ZIP, workflow JSON) → n8n workflow JSON. No upload, no cookies, works offline. Tiers: $9 1–10 workflows (https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10) · $19 11–50 workflows (https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50) · $29 Unlimited (https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited)
-- [Compliance & Change-Alert — n8n Workflow Pack (free starter + Pro 12 workflows)](https://github.com/tehygh-hue/n8n-change-alert-pack): 2 free n8n workflows (Federal Register daily digest, US recall alerts) plus 10 Pro workflows wired to live Apify Actors and REST APIs for Slack / email / webhook alerts. Pro pack ($19) and Agency License ($49) are being published on Gumroad (links not live yet). Free starter workflows are on GitHub.
+- [Compliance & Change-Alert — n8n Workflow Pack (free starter + Pro 12 workflows)](https://github.com/tehygh-hue/n8n-change-alert-pack): 2 free n8n workflows (Federal Register daily digest, US recall alerts) plus 10 Pro workflows wired to live Apify Actors and REST APIs for Slack / email / webhook alerts. Tiers: $0+ Free starter (2 workflows) (https://tehygh2.gumroad.com/l/n8n-compliance-alert-starter-free) · $19 Pro pack (12 workflows) (https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack) · $49 Agency License (https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack-agency)
 
 ## Status notes
 

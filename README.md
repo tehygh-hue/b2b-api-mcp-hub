@@ -45,7 +45,7 @@ No third-party Python packages are required (standard library only).
 - **Apify Actors:** all 5 are live on the Apify Store (pay-per-event: actor-start fee + per-result fee — see each card). Verified 200 on 2026-12-23.
 - **MCP servers:** built, unit-tested (19/19) and protocol smoke-tested over stdio + Streamable HTTP (24/24) on 2026-12-23. `@tehygh/*` packages are **not yet published** to npm (registry 404) and no GitHub repo exists for them yet; the catalog labels this as *npm publish pending*.
 - **Pipedream→n8n Migration Kit:** live at https://tehygh-hue.github.io/pipedream-to-n8n/ with Gumroad batch unlock tiers $9 / $19 / $29 (all 200).
-- **n8n Change-Alert Pack:** free starter (2 workflows) is on GitHub (https://github.com/tehygh-hue/n8n-change-alert-pack). The Pro pack ($19) and Agency License ($49) Gumroad listings are still being published and are not linked yet.
+- **n8n Change-Alert Pack:** free starter (2 workflows) is on GitHub (https://github.com/tehygh-hue/n8n-change-alert-pack). Gumroad listings are live (all 200): Free starter $0+ · Pro pack (12 workflows) $19 · Agency License $49.
 
 ## Privacy / no secrets
 

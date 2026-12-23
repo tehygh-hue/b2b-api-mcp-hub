@@ -256,8 +256,12 @@ AUTOMATION = [
         "short": "2 free n8n workflows (Federal Register daily digest, US recall alerts) plus 10 Pro workflows wired to live Apify Actors and REST APIs for Slack / email / webhook alerts.",
         "github": "https://github.com/tehygh-hue/n8n-change-alert-pack",
         "site": None,
-        "tiers": [],
-        "note": "Pro pack ($19) and Agency License ($49) are being published on Gumroad (links not live yet). Free starter workflows are on GitHub.",
+        "tiers": [
+            {"name": "Free starter (2 workflows)", "price": "$0+", "url": "https://tehygh2.gumroad.com/l/n8n-compliance-alert-starter-free"},
+            {"name": "Pro pack (12 workflows)", "price": "$19", "url": "https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack"},
+            {"name": "Agency License", "price": "$49", "url": "https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack-agency"},
+        ],
+        "note": "",
         "tags": ["n8n", "workflow", "compliance", "federal-register", "recall", "slack", "automation"],
     },
 ]
@@ -756,7 +760,7 @@ __JSONLD__
           '</div>';
       }
       if (it.tiers && it.tiers.length) {
-        h += '<div class="section-label">Batch unlock tiers (Gumroad · live)</div><div class="tier-row">' + it.tiers.map(function(t){
+        h += '<div class="section-label">Gumroad tiers (live)</div><div class="tier-row">' + it.tiers.map(function(t){
           return '<span class="tier"><b>' + esc(t.price) + '</b> ' + esc(t.name) + ' <a href="' + esc(t.url) + '" rel="noopener" target="_blank">Buy →</a></span>';
         }).join('') + '</div>';
       }
@@ -1139,7 +1143,7 @@ def _static_card(it: dict) -> str:
         if it.get("tiers"):
             tiers = "".join(f'<span class="tier"><b>{_esc(x["price"])}</b> {_esc(x["name"])} '
                             f'<a href="{_esc(x["url"])}" rel="noopener" target="_blank">Buy →</a></span>' for x in it["tiers"])
-            h.append('<div class="section-label">Batch unlock tiers (Gumroad · live)</div><div class="tier-row">' + tiers + '</div>')
+            h.append('<div class="section-label">Gumroad tiers (live)</div><div class="tier-row">' + tiers + '</div>')
         if it.get("note"):
             h.append(f'<div class="note">{_esc(it["note"])}</div>')
     h.append('</article>')
