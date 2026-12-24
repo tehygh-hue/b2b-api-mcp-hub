@@ -23,20 +23,29 @@ ORG = "https://github.com/tehygh-hue"
 WAITLIST_URL = REPO + "/issues/1"
 APIFY_STORE = "https://apify.com/ecru_jaguar"
 AGENSI_FREE = "https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills"
-UPDATED = "2026-12-24"
-BUILD_STAMP = "2026-12-24T21:40:00+09:00"
+UPDATED = "2026-12-25"
+BUILD_STAMP = "2026-12-25T00:45:00+09:00"
 
 API_MARKET_BASE = "https://api.market/store/workflowrefugee/"
 MCP_BASE = "https://prod.api.market/api/mcp/workflowrefugee/"
 
 PRICING = [
-    {"plan": "Free", "price": "$0", "period": "/mo", "quota": "20 requests / month",
-     "note": "Evaluation; overage $0.02/call (soft cap)"},
+    {"plan": "Free trial", "price": "$0", "period": "", "quota": "50 calls / 7 days",
+     "note": "Hard cap — no overage calls; all 5 endpoints"},
     {"plan": "Pro", "price": "$19", "period": "/mo", "quota": "1,000 requests / month",
      "note": "Hard cap — stops when quota is used"},
     {"plan": "Ultra", "price": "$49", "period": "/mo", "quota": "5,000 requests / month",
      "note": "Hard cap — stops when quota is used"},
 ]
+# domain-trust-radar carries a 100-call free trial; every other API has 50.
+FREE_TRIAL_CALLS = {"domain-trust-radar": 100}
+
+
+def pricing_for(a: dict) -> list[dict]:
+    plans = [dict(p) for p in PRICING]
+    calls = FREE_TRIAL_CALLS.get(a["slug"], 50)
+    plans[0]["quota"] = f"{calls} calls / 7 days"
+    return plans
 
 # slug = API.market product slug; dir = local project folder; repo = GitHub repo name
 APIS = [
@@ -428,7 +437,7 @@ def api_record(a: dict) -> dict:
             "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)",
         },
         "endpoints": load_openapi_endpoints(a["dir"]),
-        "pricing": PRICING,
+        "pricing": pricing_for(a),
         "curl": build_curl(a),
         "searchText": " ".join([a["name"], a["short"], a["tagline"], a["group"], " ".join(a["tags"]),
                                 a["slug"], a["repo"]]).lower(),
@@ -1036,7 +1045,7 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -
         ops = [e["operationId"] for e in r["endpoints"] if e["operationId"] and e["operationId"] not in ("service_index",)]
         lines.append(
             f"- [{r['name']}]({r['docsURL']}): {r['description']} "
-            f"Pricing: Free $0 (20 req/mo), Pro $19 (1,000 req/mo), Ultra $49 (5,000 req/mo). "
+            f"Pricing: Free trial $0 ({r['pricing'][0]['quota']}, HARD), Pro $19 (1,000 req/mo), Ultra $49 (5,000 req/mo). "
             f"API.market: {r['apiMarketURL']} · MCP: {r['mcpURL']} · "
             f"Tools: {', '.join(ops)} · GitHub: {r['githubURL']}"
         )
@@ -1208,7 +1217,7 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) 
         "# Status & honest limits",
         "",
         "- Render free tier: services sleep after ~15 min idle; first request can take 30–60 s (HTTP 502 may occur on the first attempt — retry once).",
-        "- API.market: every listing is In Review as of 2026-12-23. The store preview URL returns 404 to curl, and the MCP endpoint returns 404 `-32001 No API is served at ...` until approval. Gateway routes exist (`/api/v1/workflowrefugee/{slug}/...` responds 400 without an API.market key).",
+        "- API.market: every listing is In Review as of 2026-12-24 (8 re-submitted after fixes; Free plan changed to Free trial $0 HARD — 50 calls / 7 days, domain-trust-radar 100). The store preview URL returns 404 to curl, and the MCP endpoint returns 404 `-32001 No API is served at ...` until approval. Gateway routes exist (`/api/v1/workflowrefugee/{slug}/...` responds 400 without an API.market key).",
         "- MCP servers: built, unit-tested (19/19) and protocol smoke-tested (24/24) on 2026-12-23; npm registry returns 404 for both packages until published.",
         "- No API keys, payment data, private emails or internal paths are published here.",
         "",

@@ -138,9 +138,9 @@ def local_checks():
     bad_ep = [a["id"] for a in apis["apis"] if len(a.get("operations", [])) != 5]
     check(not bad_ep, "every API documents 5 endpoints (service index, health, 3 operations)", f"bad={bad_ep}")
     bad_price = [a["id"] for a in apis["apis"]
-                 if [p["plan"] for p in a.get("pricing", [])] != ["Free", "Pro", "Ultra"]
+                 if [p["plan"] for p in a.get("pricing", [])] != ["Free trial", "Pro", "Ultra"]
                  or [p["price"] for p in a.get("pricing", [])] != ["$0", "$19", "$49"]]
-    check(not bad_price, "every API has Free $0 / Pro $19 / Ultra $49 pricing", f"bad={bad_price}")
+    check(not bad_price, "every API has Free trial $0 (HARD) / Pro $19 / Ultra $49 pricing", f"bad={bad_price}")
     missing_curl = [a["id"] for a in apis["apis"] if "curl" not in a.get("x-curl-sample", "")]
     check(not missing_curl, "every API has a sample curl", f"missing={missing_curl}")
     missing_urls = [a["id"] for a in apis["apis"]

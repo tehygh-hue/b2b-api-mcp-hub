@@ -39,6 +39,10 @@ python3 tests/verify_hub.py --strict-http --save      # additionally fail if any
 
 No third-party Python packages are required (standard library only).
 
+## Status (2026-12-25)
+
+- **12 B2B API repos audited and updated (2026-12-25):** every repo README now carries a live status block (Render base URL, `/health`, `/docs`, `/openapi.json`, API.market **In Review** status, MCP endpoint, hub backlink), a live quick-start `curl` and a Free trial / Pro / Ultra pricing table. All 12 OpenAPI specs (`docs/openapi.json` = live `/openapi.json`) now include 200 response examples and no longer expose `X-RapidAPI-Proxy-Secret` as an input parameter. Audit record: `monetization_2500/API12_RECALLLENS_AUDIT_2026-12-25.md`.
+
 ## Status (2026-12-24)
 
 - **Conversion path (2026-12-24, hygiene sweep 2026-12-25):** the hero CTA band and a CTA line on every free-release card route free assets (Agensi LIVE pack, GitHub Release `novel20-v1.0.0`, MCP servers) to paid assets (12 B2B APIs · 5 Apify Actors · paid packs, including Anti-Slop Agent Skills paid tiers Starter $9 / Complete $29 and the Pipedream→n8n / n8n Change-Alert packs). Paid packs and Anti-Slop paid tiers point to the public waitlist issue: https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1 (Gumroad links removed from the hub and linked repos).
@@ -50,7 +54,7 @@ No third-party Python packages are required (standard library only).
 
 - **Render:** all 12 APIs are FastAPI apps deployed on Render Free (Docker, Singapore) with `/health`, `/openapi.json` and `/docs`. Free instances sleep after ~15 min idle; the first request can take 30–60 s (a 502 on the first attempt is normal — retry).
 - **API.market:** all 12 listings were submitted and are **In Review**. Store preview URLs return HTTP 404 to `curl` and the auto-generated MCP endpoints (`https://prod.api.market/api/mcp/workflowrefugee/{slug}`) return HTTP 404 `-32001 No API is served at ...` until API.market approves the listing. Gateway routes exist and respond 400 without an API.market key.
-- **Pricing (all 12 APIs):** Free $0/mo · 20 requests/mo (overage $0.02/call, soft cap) · Pro $19/mo · 1,000 requests/mo (hard cap) · Ultra $49/mo · 5,000 requests/mo (hard cap).
+- **Pricing (all 12 APIs, API.market, updated 2026-12-24):** Free trial $0 · 50 calls / 7 days (domain-trust-radar 100) — HARD limit, no overage calls · Pro $19/mo · 1,000 requests/mo (hard cap) · Ultra $49/mo · 5,000 requests/mo (hard cap). (RapidAPI listing drafts keep a separate ladder: Free 20/mo · Pro $19 · Ultra $49.)
 - **Apify Actors:** all 5 are live on the Apify Store (pay-per-event: actor-start fee + per-result fee — see each card). Verified 200 on 2026-12-23.
 - **MCP servers:** built, unit-tested (19/19) and protocol smoke-tested over stdio + Streamable HTTP (24/24) on 2026-12-23. Public GitHub repos: https://github.com/tehygh-hue/pipedream-n8n-mcp and https://github.com/tehygh-hue/regulatory-recall-mcp. Claimed on Glama (release 1.0.0, quality score C): https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp and https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp. `@tehygh/*` packages are **not yet published** to npm (registry 404) — install from GitHub now (`npx -y github:tehygh-hue/<repo>`, verified with MCP initialize + tools/list).
 - **Pipedream→n8n Migration Kit:** live at https://tehygh-hue.github.io/pipedream-to-n8n/ — free 1-workflow analyzer; paid batch tiers $9 / $19 / $29 route to the waitlist issue (Gumroad removed).

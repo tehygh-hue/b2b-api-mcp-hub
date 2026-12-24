@@ -5,7 +5,7 @@
   "repo": "https://github.com/tehygh-hue/b2b-api-mcp-hub",
   "specificationVersion": "1.0",
   "created": "2026-12-23",
-  "modified": "2026-12-24",
+  "modified": "2026-12-25",
   "license": "MIT",
   "stats": {
     "apis": 12,
@@ -48,11 +48,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -136,11 +136,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -224,11 +224,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -311,11 +311,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -398,11 +398,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -487,11 +487,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -575,11 +575,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -665,11 +665,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -755,11 +755,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -847,11 +847,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -940,11 +940,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "100 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",
@@ -1033,11 +1033,11 @@
       },
       "pricing": [
         {
-          "plan": "Free",
+          "plan": "Free trial",
           "price": "$0",
-          "period": "/mo",
-          "quota": "20 requests / month",
-          "note": "Evaluation; overage $0.02/call (soft cap)"
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
         },
         {
           "plan": "Pro",

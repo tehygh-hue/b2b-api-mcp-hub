@@ -1,6 +1,6 @@
 # B2B API & MCP Hub — full catalog
 
-Site: https://tehygh-hue.github.io/b2b-api-mcp-hub/ · Catalog JSON: https://tehygh-hue.github.io/b2b-api-mcp-hub/apis.json · Source: https://github.com/tehygh-hue/b2b-api-mcp-hub · Updated: 2026-12-24
+Site: https://tehygh-hue.github.io/b2b-api-mcp-hub/ · Catalog JSON: https://tehygh-hue.github.io/b2b-api-mcp-hub/apis.json · Source: https://github.com/tehygh-hue/b2b-api-mcp-hub · Updated: 2026-12-25
 
 Use this file when you need complete endpoint lists, pricing, sample requests and known limits.
 
@@ -46,7 +46,7 @@ Use this file when you need complete endpoint lists, pricing, sample requests an
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -90,7 +90,7 @@ curl -X POST "https://workflow-refugee-audit-api.onrender.com/v1/audit" \
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -134,7 +134,7 @@ curl -X POST "https://us-compliance-recall-risk-api.onrender.com/v1/risk-check" 
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -178,7 +178,7 @@ curl -X POST "https://dependency-patch-priority-api.onrender.com/v1/package-risk
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -220,7 +220,7 @@ curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=3
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -264,7 +264,7 @@ curl -X POST "https://usaspending-recompete-radar-api.onrender.com/v1/recompetes
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -308,7 +308,7 @@ curl -X POST "https://sec-8k-signals-api.onrender.com/v1/company-events" \
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -350,7 +350,7 @@ curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?limit
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -394,7 +394,7 @@ curl -X POST "https://ofac-sanctions-screening-api.onrender.com/v1/screen" \
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -436,7 +436,7 @@ curl -s "https://supply-chain-hazard-api.onrender.com/v1/facility-risk?lat=37.77
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -478,7 +478,7 @@ curl -s "https://stack-eol-risk-radar-api.onrender.com/v1/product-status?product
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 100 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -520,7 +520,7 @@ curl -s "https://domain-trust-radar-api.onrender.com/v1/domain-audit?domain=gith
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| Free | $0/mo | 20 requests / month | Evaluation; overage $0.02/call (soft cap) |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
 | Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
 | Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
 
@@ -815,7 +815,7 @@ curl -fsSL https://raw.githubusercontent.com/tehygh-hue/anti-slop-agent-skills/m
 # Status & honest limits
 
 - Render free tier: services sleep after ~15 min idle; first request can take 30–60 s (HTTP 502 may occur on the first attempt — retry once).
-- API.market: every listing is In Review as of 2026-12-23. The store preview URL returns 404 to curl, and the MCP endpoint returns 404 `-32001 No API is served at ...` until approval. Gateway routes exist (`/api/v1/workflowrefugee/{slug}/...` responds 400 without an API.market key).
+- API.market: every listing is In Review as of 2026-12-24 (8 re-submitted after fixes; Free plan changed to Free trial $0 HARD — 50 calls / 7 days, domain-trust-radar 100). The store preview URL returns 404 to curl, and the MCP endpoint returns 404 `-32001 No API is served at ...` until approval. Gateway routes exist (`/api/v1/workflowrefugee/{slug}/...` responds 400 without an API.market key).
 - MCP servers: built, unit-tested (19/19) and protocol smoke-tested (24/24) on 2026-12-23; npm registry returns 404 for both packages until published.
 - No API keys, payment data, private emails or internal paths are published here.
 
