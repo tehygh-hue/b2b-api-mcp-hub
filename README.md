@@ -41,7 +41,7 @@ No third-party Python packages are required (standard library only).
 
 ## Status (2026-12-25)
 
-- **12 B2B API repos audited and updated (2026-12-25):** every repo README now carries a live status block (Render base URL, `/health`, `/docs`, `/openapi.json`, API.market **In Review** status, MCP endpoint, hub backlink), a live quick-start `curl` and a Free trial / Pro / Ultra pricing table. All 12 OpenAPI specs (`docs/openapi.json` = live `/openapi.json`) now include 200 response examples and no longer expose `X-RapidAPI-Proxy-Secret` as an input parameter. Audit record: `monetization_2500/API12_RECALLLENS_AUDIT_2026-12-25.md`.
+- **12 B2B API repos audited and updated (2026-12-25):** every repo README now carries a live status block (Render base URL, `/health`, `/docs`, `/openapi.json`, API.market **In Review** status, MCP endpoint, hub backlink), a live quick-start `curl` and a Free trial / Pro / Ultra pricing table. All 12 repo OpenAPI specs (`docs/openapi.json`; the deployed `/openapi.json` picks this up after the next Render redeploy) now include 200 response examples and no longer expose `X-RapidAPI-Proxy-Secret` as an input parameter. Audit record: `monetization_2500/API12_RECALLLENS_AUDIT_2026-12-25.md`.
 
 ## Status (2026-12-24)
 
