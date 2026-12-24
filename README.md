@@ -7,7 +7,7 @@ A single, searchable developer catalog of our production B2B monetization assets
 | **B2B APIs** | 12 | FastAPI services on Render (OpenAPI 3.1, Swagger `/docs`), listed on API.market as *In Review*, with auto-generated MCP endpoints |
 | **Apify Actors** | 5 | Pay-per-event Actors live on the Apify Store |
 | **MCP servers** | 2 | `@tehygh/pipedream-n8n-mcp` and `@tehygh/regulatory-recall-mcp` — public GitHub repos, Glama listings claimed (TDQS 4.1/5 (A), Discovery 83%), release v1.0.1 (2026-12-24), npm publish pending (install from GitHub: `npx -y github:tehygh-hue/<repo>`) |
-| **Automation packs** | 2 | Pipedream→n8n Migration Kit (+ Gumroad $9/$19/$29 tiers) and the n8n Change-Alert Pack |
+| **Automation packs** | 2 | Pipedream→n8n Migration Kit (free browser tool; paid batch $9/$19/$29 → waitlist) and the n8n Change-Alert Pack (free 2-workflow starter; Pro $19 / Agency $49 → waitlist) |
 | **Free releases / Agent Skills** | 5 | GitHub Release [novel20-v1.0.0](https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0): AI Coding Bugfix Sample dataset, JSON Diff Lens (VS Code), Daily Metrics Note (Obsidian), Discord Alert Bot — plus Anti-Slop Agent Skills (live on Agensi / RuleSell / AIMarket24) |
 | **Total** | **26** | 60 documented API endpoints |
 
@@ -41,6 +41,7 @@ No third-party Python packages are required (standard library only).
 
 ## Status (2026-12-24)
 
+- **Conversion path (2026-12-24):** the hero CTA band and a CTA line on every free-release card route free assets (Agensi LIVE pack, GitHub Release `novel20-v1.0.0`, MCP servers) to paid assets (12 B2B APIs · 5 Apify Actors · paid packs). Paid packs point to the public waitlist issue: https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1 (Gumroad links removed from the hub).
 - **Free releases (GitHub Release `novel20-v1.0.0`, 2026-12-24):** 5 assets attached — `ai_coding_bugfix_sample.jsonl` (50 verified bug→fix pairs, CC-BY-4.0), `json-diff-lens-0.1.0.vsix` (VS Code extension), `obsidian-daily-metrics-note-1.0.0.zip` (Obsidian plugin), `discord-alert-bot-1.0.0.zip` (self-hosted Discord bot) + `validation_report.md` / `SHA256SUMS.txt`. Notes and the idempotent publisher script live in [`releases/novel20-v1.0.0/`](releases/novel20-v1.0.0/README.md).
 - **Anti-Slop Agent Skills (Free Pack, MIT):** live on Agensi (https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills), RuleSell (https://www.rulesell.com/r/anti-slop-agent-skills-landing-page-show-hn-free-pack) and AIMarket24 (https://aimarket24.pro/listing/anti-slop-agent-skills-free-pack-2-skills-for-claude-code-cu-25d859, $1 site minimum); AIMX in review. Technical write-up: https://shipitreviewed.hashnode.dev/two-mcp-servers-and-two-claude-skills-what-passed-glama-and-marketplace-review-and-what-got-rejected
 - **MCP servers:** release v1.0.1 published 2026-12-24 on both repos (Glama auto-release; the Glama page still shows v1.0.0 until its next build). Glama TDQS 4.1/5 (A), Discovery 83%.
@@ -52,8 +53,8 @@ No third-party Python packages are required (standard library only).
 - **Pricing (all 12 APIs):** Free $0/mo · 20 requests/mo (overage $0.02/call, soft cap) · Pro $19/mo · 1,000 requests/mo (hard cap) · Ultra $49/mo · 5,000 requests/mo (hard cap).
 - **Apify Actors:** all 5 are live on the Apify Store (pay-per-event: actor-start fee + per-result fee — see each card). Verified 200 on 2026-12-23.
 - **MCP servers:** built, unit-tested (19/19) and protocol smoke-tested over stdio + Streamable HTTP (24/24) on 2026-12-23. Public GitHub repos: https://github.com/tehygh-hue/pipedream-n8n-mcp and https://github.com/tehygh-hue/regulatory-recall-mcp. Claimed on Glama (release 1.0.0, quality score C): https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp and https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp. `@tehygh/*` packages are **not yet published** to npm (registry 404) — install from GitHub now (`npx -y github:tehygh-hue/<repo>`, verified with MCP initialize + tools/list).
-- **Pipedream→n8n Migration Kit:** live at https://tehygh-hue.github.io/pipedream-to-n8n/ with Gumroad batch unlock tiers $9 / $19 / $29 (all 200).
-- **n8n Change-Alert Pack:** free starter (2 workflows) is on GitHub (https://github.com/tehygh-hue/n8n-change-alert-pack). Gumroad listings are live (all 200): Free starter $0+ · Pro pack (12 workflows) $19 · Agency License $49.
+- **Pipedream→n8n Migration Kit:** live at https://tehygh-hue.github.io/pipedream-to-n8n/ — free 1-workflow analyzer; paid batch tiers $9 / $19 / $29 route to the waitlist issue (Gumroad removed).
+- **n8n Change-Alert Pack:** free starter (2 workflows) is on GitHub (https://github.com/tehygh-hue/n8n-change-alert-pack). Paid Pro $19 / Agency $49 are on the waitlist issue until a non-Gumroad checkout is set up.
 
 ## Privacy / no secrets
 

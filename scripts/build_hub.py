@@ -20,6 +20,9 @@ MONETIZATION = ROOT.parent
 SITE = "https://tehygh-hue.github.io/b2b-api-mcp-hub/"
 REPO = "https://github.com/tehygh-hue/b2b-api-mcp-hub"
 ORG = "https://github.com/tehygh-hue"
+WAITLIST_URL = REPO + "/issues/1"
+APIFY_STORE = "https://apify.com/ecru_jaguar"
+AGENSI_FREE = "https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills"
 UPDATED = "2026-12-24"
 BUILD_STAMP = "2026-12-24T21:40:00+09:00"
 
@@ -253,11 +256,13 @@ AUTOMATION = [
         "short": "Free, 100% in-browser analyzer/converter for Pipedream Workflows exports (project_export ZIP, GitHub Sync ZIP, workflow JSON) → n8n workflow JSON. No upload, no cookies, works offline.",
         "site": "https://tehygh-hue.github.io/pipedream-to-n8n/",
         "github": "https://github.com/tehygh-hue/pipedream-to-n8n",
-        "tiers": [
-            {"name": "1–10 workflows", "price": "$9", "url": "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10"},
-            {"name": "11–50 workflows", "price": "$19", "url": "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50"},
-            {"name": "Unlimited", "price": "$29", "url": "https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited"},
+        "packs": [
+            {"name": "1–10 workflows", "price": "$9"},
+            {"name": "11–50 workflows", "price": "$19"},
+            {"name": "Unlimited", "price": "$29"},
         ],
+        "waitlist": WAITLIST_URL,
+        "note": "The in-browser analyzer/converter is free (1 workflow). Batch conversion runs through the REST API or the paid pack ($9 / $19 / $29) — checkout is opening soon; join the waitlist issue to be notified.",
         "tags": ["pipedream", "n8n", "migration", "converter", "browser-tool", "offline"],
     },
     {
@@ -266,12 +271,13 @@ AUTOMATION = [
         "short": "2 free n8n workflows (Federal Register daily digest, US recall alerts) plus 10 Pro workflows wired to live Apify Actors and REST APIs for Slack / email / webhook alerts.",
         "github": "https://github.com/tehygh-hue/n8n-change-alert-pack",
         "site": None,
-        "tiers": [
-            {"name": "Free starter (2 workflows)", "price": "$0+", "url": "https://tehygh2.gumroad.com/l/n8n-compliance-alert-starter-free"},
-            {"name": "Pro pack (12 workflows)", "price": "$19", "url": "https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack"},
-            {"name": "Agency License", "price": "$49", "url": "https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack-agency"},
+        "packs": [
+            {"name": "Free starter (2 workflows)", "price": "$0"},
+            {"name": "Pro pack (12 workflows)", "price": "$19"},
+            {"name": "Agency License", "price": "$49"},
         ],
-        "note": "",
+        "waitlist": WAITLIST_URL,
+        "note": "Free 2-workflow starter stays on GitHub. Paid packs (Pro 12 workflows $19, Agency License $49) are waiting for checkout to open — join the waitlist issue.",
         "tags": ["n8n", "workflow", "compliance", "federal-register", "recall", "slack", "automation"],
     },
 ]
@@ -477,7 +483,8 @@ def automation_record(t: dict) -> dict:
         "description": t["short"],
         "siteURL": t["site"],
         "githubURL": t["github"],
-        "tiers": t.get("tiers", []),
+        "packs": t.get("packs", []),
+        "waitlist": t.get("waitlist"),
         "note": t.get("note", ""),
         "tags": t["tags"],
         "searchText": " ".join([t["name"], t["short"], " ".join(t["tags"])]).lower(),
@@ -628,6 +635,13 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .hero{padding:34px 0 18px}
 .hero h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.8px}
 .hero p.lead{margin:0 0 18px;color:var(--muted);font-size:16.5px;max-width:860px}
+.cta-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:4px 0 6px}
+.cta-col{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.cta-col h2{font-size:15px;margin:0 0 4px}
+.cta-col p{font-size:13px;color:var(--muted);margin:0 0 8px}
+.cta-col .actions{margin:8px 0 0}
+.cta-line{margin-top:12px;font-size:13px;color:var(--muted);border-top:1px dashed var(--border);padding-top:10px}
+.cta-line a{color:var(--accent)}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
 .stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--muted)}
 .stat b{color:var(--text);font-size:15px;margin-right:4px}
@@ -731,6 +745,27 @@ __JSONLD__
     <h1>B2B API &amp; MCP Hub</h1>
     <p class="lead">A single, searchable catalog of our production <strong>B2B APIs</strong>, <strong>Apify Actors</strong>, <strong>MCP servers</strong>, <strong>automation packs</strong> and <strong>free open-source releases</strong> — with Swagger docs, OpenAPI specs, MCP endpoints, pricing, download links and copy-ready sample <code>curl</code> for developers and AI agents.</p>
     <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="cta-band" aria-label="Start free, upgrade when ready">
+    <div class="cta-col">
+      <h2>1 · Start free</h2>
+      <p>Install an MCP server from GitHub, run the free Anti-Slop Agent Skills pack on Agensi, or download a verified release from novel20-v1.0.0.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills" rel="noopener" target="_blank">Free Agent Skills · Agensi LIVE</a>
+        <a class="btn" href="https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0" rel="noopener" target="_blank">Free releases novel20-v1.0.0</a>
+        <a class="btn" href="https://github.com/tehygh-hue/pipedream-n8n-mcp" rel="noopener" target="_blank">MCP install (GitHub)</a>
+      </div>
+    </div>
+    <div class="cta-col">
+      <h2>2 · Upgrade when you need more</h2>
+      <p>12 B2B APIs (Free trial → Pro $19/mo → Ultra $49/mo, API.market In Review), 5 Apify Actors live (pay-per-event) and paid packs (checkout opening soon).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://apify.com/ecru_jaguar" rel="noopener" target="_blank">Apify Store · live</a>
+        <a class="btn" href="https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1" rel="noopener" target="_blank">Paid pack waitlist →</a>
+        <a class="btn" href="#cards">Browse paid assets</a>
+      </div>
+    </div>
   </section>
 
   <section class="controls" aria-label="Search and filters">
@@ -889,10 +924,13 @@ __JSONLD__
           (it.githubURL ? '<a class="btn" href="' + esc(it.githubURL) + '" rel="noopener" target="_blank">GitHub</a>' : '') +
           '</div>';
       }
-      if (it.tiers && it.tiers.length) {
-        h += '<div class="section-label">Gumroad tiers (live)</div><div class="tier-row">' + it.tiers.map(function(t){
-          return '<span class="tier"><b>' + esc(t.price) + '</b> ' + esc(t.name) + ' <a href="' + esc(t.url) + '" rel="noopener" target="_blank">Buy →</a></span>';
+      if (it.packs && it.packs.length) {
+        h += '<div class="section-label">Paid packs (checkout opening soon)</div><div class="tier-row">' + it.packs.map(function(t){
+          return '<span class="tier"><b>' + esc(t.price) + '</b> ' + esc(t.name) + '</span>';
         }).join('') + '</div>';
+      }
+      if (it.waitlist) {
+        h += '<div class="actions"><a class="btn primary" href="' + esc(it.waitlist) + '" rel="noopener" target="_blank">Join paid pack waitlist →</a></div>';
       }
       if (it.note) h += '<div class="note">' + esc(it.note) + '</div>';
     } else {
@@ -905,6 +943,7 @@ __JSONLD__
       }).join('') + '</div>';
       if (it.cmd) h += codeBlock(it.id + '-cmd', it.cmd, "Install / download");
       if (it.note) h += '<div class="note">' + esc(it.note) + '</div>';
+      h += '<div class="cta-line">Need more? <a href="#cards">12 B2B APIs</a> · <a href="https://apify.com/ecru_jaguar" rel="noopener" target="_blank">5 Apify Actors</a> · <a href="https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1" rel="noopener" target="_blank">Paid pack waitlist →</a></div>';
     }
     h += '</article>';
     return h;
@@ -985,6 +1024,11 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -
         f"- Source: {REPO}",
         f"- Updated: {UPDATED}",
         "",
+        "## Conversion path (free → paid)",
+        "",
+        f"- Free: Anti-Slop Agent Skills on Agensi — {AGENSI_FREE} · GitHub Release novel20-v1.0.0 — {REPO}/releases/tag/novel20-v1.0.0 · MCP servers: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`",
+        f"- Paid: 12 B2B APIs on API.market (Free trial → Pro $19/mo → Ultra $49/mo; In Review) · 5 Apify Actors live — {APIFY_STORE} · Paid packs waitlist — {WAITLIST_URL}",
+        "",
         "## B2B APIs (12)",
         "",
     ]
@@ -1012,8 +1056,8 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -
     lines += ["", "## Automation Tools & Packs (2)", ""]
     for r in auto_recs:
         extra = ""
-        if r["tiers"]:
-            extra = " Tiers: " + " · ".join(f"{t['price']} {t['name']} ({t['url']})" for t in r["tiers"])
+        if r["packs"]:
+            extra = " Paid packs (checkout opening soon): " + " · ".join(f"{t['price']} {t['name']}" for t in r["packs"]) + f" — waitlist: {r['waitlist']}"
         if r["note"]:
             extra += " " + r["note"]
         lines.append(f"- [{r['name']}]({r['siteURL'] or r['githubURL']}): {r['description']}{extra}")
@@ -1041,6 +1085,15 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) 
         f"Site: {SITE} · Catalog JSON: {SITE}apis.json · Source: {REPO} · Updated: {UPDATED}",
         "",
         "Use this file when you need complete endpoint lists, pricing, sample requests and known limits.",
+        "",
+        "# Part 0 — Start free → upgrade",
+        "",
+        f"- **Free Agent Skills (live on Agensi):** {AGENSI_FREE}",
+        f"- **Free releases (GitHub Release novel20-v1.0.0):** {REPO}/releases/tag/novel20-v1.0.0",
+        "- **Free MCP servers (install from GitHub):** `npx -y github:tehygh-hue/pipedream-n8n-mcp` · `npx -y github:tehygh-hue/regulatory-recall-mcp`",
+        "- **Paid APIs (12, API.market In Review):** Free trial → Pro $19/mo → Ultra $49/mo — see Part 1",
+        f"- **Paid Actors (5, live now):** {APIFY_STORE}",
+        f"- **Paid packs waitlist:** {WAITLIST_URL}",
         "",
         "---",
         "",
@@ -1129,8 +1182,10 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) 
             out.append(f"- **Live site:** {r['siteURL']}")
         if r["githubURL"]:
             out.append(f"- **GitHub:** {r['githubURL']}")
-        for t in r["tiers"]:
-            out.append(f"- **{t['price']}** ({t['name']}): {t['url']}")
+        for t in r["packs"]:
+            out.append(f"- **{t['price']}** ({t['name']})")
+        if r.get("waitlist"):
+            out.append(f"- **Paid pack waitlist:** {r['waitlist']}")
         if r["note"]:
             out.append(f"- **Note:** {r['note']}")
         out += [f"- **Tags:** {', '.join(r['tags'])}", "", "---", ""]
@@ -1210,7 +1265,7 @@ def build_apis_json(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) 
         "automation": [
             {
                 "id": r["id"], "name": r["name"], "description": r["description"], "site": r["siteURL"],
-                "github": r["githubURL"], "tiers": r["tiers"], "note": r["note"], "tags": r["tags"],
+                "github": r["githubURL"], "packs": r["packs"], "waitlist": r["waitlist"], "note": r["note"], "tags": r["tags"],
             } for r in auto_recs
         ],
         "releases": [
@@ -1319,10 +1374,14 @@ def _static_card(it: dict) -> str:
             acts.append(f'<a class="btn" href="{_esc(it["githubURL"])}" rel="noopener" target="_blank">GitHub</a>')
         if acts:
             h.append('<div class="actions">' + "".join(acts) + '</div>')
-        if it.get("tiers"):
-            tiers = "".join(f'<span class="tier"><b>{_esc(x["price"])}</b> {_esc(x["name"])} '
-                            f'<a href="{_esc(x["url"])}" rel="noopener" target="_blank">Buy →</a></span>' for x in it["tiers"])
-            h.append('<div class="section-label">Gumroad tiers (live)</div><div class="tier-row">' + tiers + '</div>')
+        if it.get("packs"):
+            packs = "".join(f'<span class="tier"><b>{_esc(x["price"])}</b> {_esc(x["name"])}</span>'
+                            for x in it["packs"])
+            h.append('<div class="section-label">Paid packs (checkout opening soon)</div><div class="tier-row">' + packs + '</div>')
+        if it.get("waitlist"):
+            h.append('<div class="actions">'
+                     f'<a class="btn primary" href="{_esc(it["waitlist"])}" rel="noopener" target="_blank">Join paid pack waitlist →</a>'
+                     '</div>')
         if it.get("note"):
             h.append(f'<div class="note">{_esc(it["note"])}</div>')
     else:
@@ -1338,6 +1397,9 @@ def _static_card(it: dict) -> str:
             h.append(_static_code_block(it["id"] + "-cmd", it["cmd"], "Install / download"))
         if it.get("note"):
             h.append(f'<div class="note">{_esc(it["note"])}</div>')
+        h.append('<div class="cta-line">Need more? <a href="#cards">12 B2B APIs</a> · '
+                 '<a href="https://apify.com/ecru_jaguar" rel="noopener" target="_blank">5 Apify Actors</a> · '
+                 f'<a href="{_esc(WAITLIST_URL)}" rel="noopener" target="_blank">Paid pack waitlist →</a></div>')
     h.append('</article>')
     return "".join(h)
 

@@ -1302,24 +1302,22 @@
       "description": "Free, 100% in-browser analyzer/converter for Pipedream Workflows exports (project_export ZIP, GitHub Sync ZIP, workflow JSON) → n8n workflow JSON. No upload, no cookies, works offline.",
       "site": "https://tehygh-hue.github.io/pipedream-to-n8n/",
       "github": "https://github.com/tehygh-hue/pipedream-to-n8n",
-      "tiers": [
+      "packs": [
         {
           "name": "1–10 workflows",
-          "price": "$9",
-          "url": "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10"
+          "price": "$9"
         },
         {
           "name": "11–50 workflows",
-          "price": "$19",
-          "url": "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50"
+          "price": "$19"
         },
         {
           "name": "Unlimited",
-          "price": "$29",
-          "url": "https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited"
+          "price": "$29"
         }
       ],
-      "note": "",
+      "waitlist": "https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1",
+      "note": "The in-browser analyzer/converter is free (1 workflow). Batch conversion runs through the REST API or the paid pack ($9 / $19 / $29) — checkout is opening soon; join the waitlist issue to be notified.",
       "tags": [
         "pipedream",
         "n8n",
@@ -1335,24 +1333,22 @@
       "description": "2 free n8n workflows (Federal Register daily digest, US recall alerts) plus 10 Pro workflows wired to live Apify Actors and REST APIs for Slack / email / webhook alerts.",
       "site": null,
       "github": "https://github.com/tehygh-hue/n8n-change-alert-pack",
-      "tiers": [
+      "packs": [
         {
           "name": "Free starter (2 workflows)",
-          "price": "$0+",
-          "url": "https://tehygh2.gumroad.com/l/n8n-compliance-alert-starter-free"
+          "price": "$0"
         },
         {
           "name": "Pro pack (12 workflows)",
-          "price": "$19",
-          "url": "https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack"
+          "price": "$19"
         },
         {
           "name": "Agency License",
-          "price": "$49",
-          "url": "https://tehygh2.gumroad.com/l/n8n-compliance-change-alert-pack-agency"
+          "price": "$49"
         }
       ],
-      "note": "",
+      "waitlist": "https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1",
+      "note": "Free 2-workflow starter stays on GitHub. Paid packs (Pro 12 workflows $19, Agency License $49) are waiting for checkout to open — join the waitlist issue.",
       "tags": [
         "n8n",
         "workflow",

@@ -238,8 +238,8 @@ def classify(apis: dict):
     for a in apis["automation"]:
         if a.get("github"):
             rows.append(("GitHub", f"{a['id']} repo", a["github"], "GET", "live"))
-        for t in a.get("tiers", []):
-            rows.append(("Automation · Gumroad", f"{a['id']} {t['price']}", t["url"], "GET", "live"))
+        if a.get("waitlist"):
+            rows.append(("Waitlist / CTA", f"{a['id']} paid pack waitlist", a["waitlist"], "GET", "external"))
     for r in apis.get("releases", []):
         for l in r.get("links", []):
             if l["url"].startswith("https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/"):
