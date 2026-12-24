@@ -20,8 +20,8 @@ MONETIZATION = ROOT.parent
 SITE = "https://tehygh-hue.github.io/b2b-api-mcp-hub/"
 REPO = "https://github.com/tehygh-hue/b2b-api-mcp-hub"
 ORG = "https://github.com/tehygh-hue"
-UPDATED = "2026-12-23"
-BUILD_STAMP = "2026-12-23T14:30:00+09:00"
+UPDATED = "2026-12-24"
+BUILD_STAMP = "2026-12-24T21:40:00+09:00"
 
 API_MARKET_BASE = "https://api.market/store/workflowrefugee/"
 MCP_BASE = "https://prod.api.market/api/mcp/workflowrefugee/"
@@ -221,9 +221,12 @@ MCP_SERVERS = [
         "upstream": "https://workflow-refugee-audit-api.onrender.com",
         "tools": ["audit_pipedream_workflow", "convert_pipedream_to_n8n", "diff_pipedream_to_n8n",
                   "check_workflow_audit_api_health", "pipedream_migration_facts"],
-        "status": "GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/pipedream-n8n-mcp` (npm `@tehygh/pipedream-n8n-mcp` returns 404 until published).",
+        "status": "GitHub repo public (smoke 24/24, unit 19/19) · release v1.0.1 published 2026-12-24 (Glama auto-release; Glama page still shows v1.0.0 until its next build) · Glama listing claimed: TDQS 4.1/5 (A), Discovery 83% · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/pipedream-n8n-mcp` (npm `@tehygh/pipedream-n8n-mcp` returns 404 until published).",
         "github": "https://github.com/tehygh-hue/pipedream-n8n-mcp",
+        "release": "https://github.com/tehygh-hue/pipedream-n8n-mcp/releases/tag/v1.0.1",
         "glama": "https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp",
+        "glamaNote": "TDQS 4.1/5 (A) · Discovery 83%",
+        "latestVersion": "1.0.1",
         "install": "npx -y github:tehygh-hue/pipedream-n8n-mcp",
     },
     {
@@ -233,9 +236,12 @@ MCP_SERVERS = [
         "upstream": "FDA openFDA · CPSC · NHTSA · FederalRegister.gov (keyless official APIs)",
         "tools": ["search_federal_register_documents", "get_federal_register_document",
                   "track_federal_register_changes", "search_us_recalls", "get_premium_monitors"],
-        "status": "GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/regulatory-recall-mcp` (npm `@tehygh/regulatory-recall-mcp` returns 404 until published).",
+        "status": "GitHub repo public (smoke 24/24, unit 19/19) · release v1.0.1 published 2026-12-24 (Glama auto-release; Glama page still shows v1.0.0 until its next build) · Glama listing claimed: TDQS 4.1/5 (A), Discovery 83% · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/regulatory-recall-mcp` (npm `@tehygh/regulatory-recall-mcp` returns 404 until published).",
         "github": "https://github.com/tehygh-hue/regulatory-recall-mcp",
+        "release": "https://github.com/tehygh-hue/regulatory-recall-mcp/releases/tag/v1.0.1",
         "glama": "https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp",
+        "glamaNote": "TDQS 4.1/5 (A) · Discovery 83%",
+        "latestVersion": "1.0.1",
         "install": "npx -y github:tehygh-hue/regulatory-recall-mcp",
     },
 ]
@@ -267,6 +273,84 @@ AUTOMATION = [
         ],
         "note": "",
         "tags": ["n8n", "workflow", "compliance", "federal-register", "recall", "slack", "automation"],
+    },
+]
+
+RELEASE_TAG = "novel20-v1.0.0"
+RELEASE_URL = f"{REPO}/releases/tag/{RELEASE_TAG}"
+RELEASE_DL = f"{REPO}/releases/download/{RELEASE_TAG}"
+
+# Free, non-overlapping releases published 2026-12-24 (GitHub Release novel20-v1.0.0)
+RELEASES = [
+    {
+        "id": "ai-coding-bugfix-sample",
+        "name": "AI Coding Bugfix Sample — 50 Verified Bug → Fix Pairs (Python + JavaScript)",
+        "short": "50 realistic programming bugs paired with the corrected implementation, executable tests, root cause and explanation — 25 Python + 25 JavaScript, 182 executable assertions, 50/50 verified (buggy FAIL → fixed PASS).",
+        "kind": "Dataset · CC-BY-4.0",
+        "links": [
+            {"label": "Download JSONL (50 records)", "url": f"{RELEASE_DL}/ai_coding_bugfix_sample.jsonl", "primary": True},
+            {"label": "Validation report", "url": f"{RELEASE_DL}/validation_report.md"},
+            {"label": "Release novel20-v1.0.0", "url": RELEASE_URL},
+        ],
+        "cmd": f"curl -L -O {RELEASE_DL}/ai_coding_bugfix_sample.jsonl",
+        "note": "50 records · 25 Python / 25 JS · 182 assertions · 49 categories · CC-BY-4.0 (attribution: \"AI Coding Bugfix Sample, 2026\"). Validation report ships with the release.",
+        "tags": ["dataset", "python", "javascript", "bug-fix", "jsonl", "verified-tests", "cc-by-4.0", "benchmark"],
+    },
+    {
+        "id": "json-diff-lens",
+        "name": "JSON Diff Lens — VS Code extension (safe redacted cURL, JSON & .env masking)",
+        "short": "One-command redaction toolkit for VS Code: turn \"Copy as cURL\" into a masked cURL, redact JSON / YAML / .env secrets, diff two .env files without revealing values, and scan a document for secret-like material. 100% local.",
+        "kind": "VS Code extension · 0.1.0 · MIT",
+        "links": [
+            {"label": "Download json-diff-lens-0.1.0.vsix", "url": f"{RELEASE_DL}/json-diff-lens-0.1.0.vsix", "primary": True},
+            {"label": "Release novel20-v1.0.0", "url": RELEASE_URL},
+        ],
+        "cmd": "code --install-extension json-diff-lens-0.1.0.vsix",
+        "note": "5 commands · 3 settings · 2 keybindings · 48 unit tests · VS Code 1.85+ · zero network calls and no telemetry.",
+        "tags": ["vscode", "extension", "redact", "curl", "json", "env", "secrets", "privacy"],
+    },
+    {
+        "id": "daily-metrics-note",
+        "name": "Daily Metrics Note — Obsidian plugin (local-only KPI / spending / habit dashboard)",
+        "short": "Turns the numbers you already write in your daily note (frontmatter or inline bullets) into a styled dashboard note: KPI cards, a spending card with sparkline, and a habit streak table across 7 / 30 / 90-day windows.",
+        "kind": "Obsidian plugin · 1.0.0 · MIT",
+        "links": [
+            {"label": "Download obsidian-daily-metrics-note-1.0.0.zip", "url": f"{RELEASE_DL}/obsidian-daily-metrics-note-1.0.0.zip", "primary": True},
+            {"label": "Release novel20-v1.0.0", "url": RELEASE_URL},
+        ],
+        "cmd": "unzip obsidian-daily-metrics-note-1.0.0.zip -d \"<vault>/.obsidian/plugins/\"\n# Obsidian → Settings → Community plugins → Reload → enable Daily Metrics Note",
+        "note": "22 unit tests · minAppVersion 1.5.0 · zero network · zip contains manifest.json, main.js, styles.css, versions.json, README, LICENSE.",
+        "tags": ["obsidian", "plugin", "dashboard", "kpi", "habits", "spending", "daily-notes", "markdown"],
+    },
+    {
+        "id": "discord-alert-bot",
+        "name": "Discord Alert Bot — RSS + GitHub Releases + Web-Page Change alerts (3-line summaries)",
+        "short": "Self-hosted Discord bot for crypto / airdrop / research communities: watches RSS/Atom feeds, GitHub Releases and any HTML/JSON page, and posts a 3-line alert per new item with SQLite dedupe, keyword filters and per-source channels.",
+        "kind": "Self-hosted bot · 1.0.0 · MIT",
+        "links": [
+            {"label": "Download discord-alert-bot-1.0.0.zip", "url": f"{RELEASE_DL}/discord-alert-bot-1.0.0.zip", "primary": True},
+            {"label": "Release novel20-v1.0.0", "url": RELEASE_URL},
+        ],
+        "cmd": "unzip discord-alert-bot-1.0.0.zip && cd discord-alert-bot && cp .env.example .env\ndocker compose up -d --build",
+        "note": "Node 22+ · discord.js 14 · node:sqlite · Dockerfile + docker-compose + systemd unit · 55 tests · offline dry-run (npm run dry-run).",
+        "tags": ["discord", "bot", "rss", "github-releases", "monitoring", "alerts", "docker", "sqlite", "automation"],
+    },
+    {
+        "id": "anti-slop-agent-skills",
+        "name": "Anti-Slop Agent Skills — Free Pack (2 Claude Code / Cursor / Codex skills)",
+        "short": "Two MIT Agent Skills (SKILL.md) that strip AI slop from landing pages (saas-landing-anti-slop) and Show HN posts (show-hn-draft), each with a tested before → after. Live on Agensi, RuleSell and AIMarket24.",
+        "kind": "Agent Skills · Free Pack · MIT",
+        "links": [
+            {"label": "Agensi listing · LIVE", "url": "https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills", "primary": True},
+            {"label": "RuleSell listing · LIVE", "url": "https://www.rulesell.com/r/anti-slop-agent-skills-landing-page-show-hn-free-pack"},
+            {"label": "AIMarket24 listing · LIVE ($1)", "url": "https://aimarket24.pro/listing/anti-slop-agent-skills-free-pack-2-skills-for-claude-code-cu-25d859"},
+            {"label": "GitHub repo", "url": "https://github.com/tehygh-hue/anti-slop-agent-skills"},
+            {"label": "Preview store", "url": "https://tehygh-hue.github.io/anti-slop-agent-skills/"},
+            {"label": "Write-up (Hashnode)", "url": "https://shipitreviewed.hashnode.dev/two-mcp-servers-and-two-claude-skills-what-passed-glama-and-marketplace-review-and-what-got-rejected"},
+        ],
+        "cmd": "curl -fsSL https://raw.githubusercontent.com/tehygh-hue/anti-slop-agent-skills/main/install.sh | bash -s all",
+        "note": "Marketplace status 2026-12-24: Agensi · LIVE (1 live, 0 pending) · RuleSell · LIVE (Free Pack) · AIMarket24 · LIVE at $1 (site minimum; payout not connected) · AIMX · in review (free v1.1.0).",
+        "tags": ["agent-skills", "claude-code", "cursor", "codex", "landing-page", "show-hn", "anti-slop", "skill.md"],
     },
 ]
 
@@ -378,6 +462,9 @@ def mcp_record(m: dict) -> dict:
         "status": m["status"],
         "githubURL": m["github"],
         "glamaURL": m.get("glama"),
+        "releaseURL": m.get("release"),
+        "glamaNote": m.get("glamaNote", ""),
+        "latestVersion": m.get("latestVersion", ""),
         "searchText": " ".join([m["name"], m["short"], m["package"], " ".join(m["tools"]), "mcp server"]).lower(),
     }
 
@@ -397,7 +484,22 @@ def automation_record(t: dict) -> dict:
     }
 
 
-def build_jsonld(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
+def release_record(r: dict) -> dict:
+    return {
+        "type": "release",
+        "id": r["id"],
+        "name": r["name"],
+        "description": r["short"],
+        "kind": r["kind"],
+        "links": r["links"],
+        "cmd": r.get("cmd", ""),
+        "note": r.get("note", ""),
+        "tags": r["tags"],
+        "searchText": " ".join([r["name"], r["short"], r["kind"], " ".join(r["tags"])]).lower(),
+    }
+
+
+def build_jsonld(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -> str:
     graph = [{
         "@type": "DataCatalog",
         "@id": SITE + "#catalog",
@@ -407,7 +509,7 @@ def build_jsonld(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
         "dateModified": UPDATED,
         "inLanguage": "en",
         "publisher": {"@type": "Organization", "name": "tehygh-hue", "url": ORG},
-        "hasPart": [{"@id": SITE + "#" + r["id"]} for r in api_recs + actor_recs + mcp_recs + auto_recs],
+        "hasPart": [{"@id": SITE + "#" + r["id"]} for r in api_recs + actor_recs + mcp_recs + auto_recs + release_recs],
     }]
     for r in api_recs:
         graph.append({
@@ -465,6 +567,21 @@ def build_jsonld(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
             "operatingSystem": "Web / n8n",
             "url": r["siteURL"] or r["githubURL"],
         })
+    for r in release_recs:
+        graph.append({
+            "@type": "SoftwareApplication",
+            "@id": SITE + "#" + r["id"],
+            "name": r["name"],
+            "description": r["description"],
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": r["kind"],
+            "operatingSystem": "Cross-platform (local)",
+            "url": r["links"][0]["url"],
+            "sameAs": [l["url"] for l in r["links"][1:]],
+            "keywords": ", ".join(r["tags"]),
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free open-source release"},
+            "provider": {"@type": "Organization", "name": "tehygh-hue", "url": ORG},
+        })
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
@@ -473,11 +590,11 @@ HTML_TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B2B API &amp; MCP Hub — 12 B2B APIs, 5 Apify Actors, 2 MCP Servers, Automation Packs</title>
-<meta name="description" content="Searchable developer catalog of production B2B APIs (OpenAPI 3.1 + MCP-ready), Apify Actors, MCP servers and automation packs. Swagger docs, pricing, sample curl and API.market links for every item.">
+<title>B2B API &amp; MCP Hub — 12 B2B APIs, 5 Apify Actors, 2 MCP Servers, Automation Packs, Free Releases</title>
+<meta name="description" content="Searchable developer catalog of production B2B APIs (OpenAPI 3.1 + MCP-ready), Apify Actors, MCP servers, automation packs and free open-source releases (dataset, VS Code extension, Obsidian plugin, Discord bot, Agent Skills). Swagger docs, pricing, sample curl and download links for every item.">
 <link rel="canonical" href="__SITE__">
 <meta property="og:title" content="B2B API &amp; MCP Hub">
-<meta property="og:description" content="12 OpenAPI/MCP-ready B2B APIs, 5 Apify Actors, 2 MCP servers and automation packs — searchable catalog for developers and AI agents.">
+<meta property="og:description" content="12 OpenAPI/MCP-ready B2B APIs, 5 Apify Actors, 2 MCP servers, automation packs and 5 free releases / Agent Skills — searchable catalog for developers and AI agents.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="__SITE__">
 <style>
@@ -535,6 +652,7 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .badge.type-actor{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,var(--border))}
 .badge.type-mcp{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,var(--border))}
 .badge.type-automation{color:var(--text)}
+.badge.type-release{color:#c792ea;border-color:color-mix(in srgb,#c792ea 45%,var(--border))}
 .badge.live{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,var(--border))}
 .badge.pending{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,var(--border))}
 .tagline{margin:8px 0 6px;font-size:15px;color:var(--text)}
@@ -611,7 +729,7 @@ __JSONLD__
 <main class="wrap">
   <section class="hero">
     <h1>B2B API &amp; MCP Hub</h1>
-    <p class="lead">A single, searchable catalog of our production <strong>B2B APIs</strong>, <strong>Apify Actors</strong>, <strong>MCP servers</strong> and <strong>automation packs</strong> — with Swagger docs, OpenAPI specs, MCP endpoints, pricing and copy-ready sample <code>curl</code> for developers and AI agents.</p>
+    <p class="lead">A single, searchable catalog of our production <strong>B2B APIs</strong>, <strong>Apify Actors</strong>, <strong>MCP servers</strong>, <strong>automation packs</strong> and <strong>free open-source releases</strong> — with Swagger docs, OpenAPI specs, MCP endpoints, pricing, download links and copy-ready sample <code>curl</code> for developers and AI agents.</p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -628,7 +746,7 @@ __JSONLD__
   <div class="empty" id="empty" hidden>No assets match your search.</div>
 
   <footer>
-    <p><strong>Verified:</strong> __UPDATED__ · 12 B2B APIs live on Render (FastAPI · OpenAPI 3.1 · Swagger <code>/docs</code>) · API.market listings submitted and <em>In Review</em> · 5 Apify Actors live on the Apify Store · 2 MCP servers built and tested (npm publish pending) · Pipedream→n8n kit live.</p>
+    <p><strong>Verified:</strong> __UPDATED__ · 12 B2B APIs live on Render (FastAPI · OpenAPI 3.1 · Swagger <code>/docs</code>) · API.market listings submitted and <em>In Review</em> · 5 Apify Actors live on the Apify Store · 2 MCP servers built and tested, release v1.0.1 (npm publish pending) · 5 free releases / Agent Skills on <a href="https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0" rel="noopener">GitHub Release novel20-v1.0.0</a> · Pipedream→n8n kit live.</p>
     <p><strong>Honest status:</strong> API.market store previews return HTTP 404 to <code>curl</code> and the auto-generated MCP endpoints return 404 (<code>-32001</code>) until each listing is approved — they become live when API.market completes review. Render free instances sleep after ~15 min idle (first call can take 30–60 s).</p>
     <p>No API keys, payment data, private emails or internal paths are stored on this page. Independent products — not affiliated with Pipedream, Workday, n8n, Apify, API.market, FDA, CPSC, NHTSA, SEC, OFAC, NWS or USGS. Informational data only, not legal or financial advice.</p>
     <p class="kv">Machine-readable: <a href="apis.json">apis.json</a> · <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="sitemap.xml">sitemap.xml</a> · <a href="__REPO__" rel="noopener">source on GitHub</a></p>
@@ -656,20 +774,23 @@ __JSONLD__
   }
   function badge(text, cls){ return '<span class="badge ' + (cls||"") + '">' + esc(text) + '</span>'; }
 
-  var typeLabels = { api: "B2B API", actor: "Apify Actor", mcp: "MCP Server", automation: "Automation" };
+  var typeLabels = { api: "B2B API", actor: "Apify Actor", mcp: "MCP Server", automation: "Automation", release: "Free Release" };
   var filters = [
     {id:"all", label:"All", count: items.length},
     {id:"api", label:"B2B APIs", count: items.filter(function(i){return i.type==="api";}).length},
     {id:"actor", label:"Apify Actors", count: items.filter(function(i){return i.type==="actor";}).length},
     {id:"mcp", label:"MCP Servers", count: items.filter(function(i){return i.type==="mcp";}).length},
-    {id:"automation", label:"Automation", count: items.filter(function(i){return i.type==="automation";}).length}
+    {id:"automation", label:"Automation", count: items.filter(function(i){return i.type==="automation";}).length},
+    {id:"release", label:"Free Releases", count: items.filter(function(i){return i.type==="release";}).length}
   ];
+  function countOf(id){ for (var k = 0; k < filters.length; k++) { if (filters[k].id === id) return filters[k].count; } return 0; }
 
   statsEl.innerHTML = [
-    ['<b>' + filters[1].count + '</b> B2B APIs'],
-    ['<b>' + filters[2].count + '</b> Apify Actors'],
-    ['<b>' + filters[3].count + '</b> MCP Servers'],
-    ['<b>' + filters[4].count + '</b> Automation packs'],
+    ['<b>' + countOf("api") + '</b> B2B APIs'],
+    ['<b>' + countOf("actor") + '</b> Apify Actors'],
+    ['<b>' + countOf("mcp") + '</b> MCP Servers'],
+    ['<b>' + countOf("automation") + '</b> Automation packs'],
+    ['<b>' + countOf("release") + '</b> Free releases &amp; skills'],
     ['<b>' + items.reduce(function(n,i){return n + (i.endpoints ? i.endpoints.length : 0);}, 0) + '</b> documented endpoints']
   ].map(function(x){ return '<span class="stat">' + x[0] + '</span>'; }).join('');
 
@@ -757,7 +878,7 @@ __JSONLD__
         '</div>';
       h += codeBlock(it.id + "-cmd", it.install + "\n\n# After npm publish: " + it.npmInstall + "\n\n# Streamable HTTP (stateless): POST /mcp, GET /health\n" + it.httpMode, "npx install command (stdio + Streamable HTTP)");
       h += '<div class="note">' + esc(it.status) + '</div>';
-    } else {
+    } else if (it.type === "automation") {
       badges += badge(it.siteURL ? "Web tool · live" : "GitHub · live", "live");
       h += '<div class="card-head"><h2>' + esc(it.name) + '</h2><div class="badges">' + badges + '</div></div>';
       h += '<p class="desc">' + esc(it.description) + '</p>';
@@ -773,6 +894,16 @@ __JSONLD__
           return '<span class="tier"><b>' + esc(t.price) + '</b> ' + esc(t.name) + ' <a href="' + esc(t.url) + '" rel="noopener" target="_blank">Buy →</a></span>';
         }).join('') + '</div>';
       }
+      if (it.note) h += '<div class="note">' + esc(it.note) + '</div>';
+    } else {
+      badges += badge(it.kind) + badge("GitHub Release · live", "live");
+      h += '<div class="card-head"><h2>' + esc(it.name) + '</h2><div class="badges">' + badges + '</div></div>';
+      h += '<p class="desc">' + esc(it.description) + '</p>';
+      h += '<div class="tags">' + it.tags.map(function(t){return '<span class="tag">' + esc(t) + '</span>';}).join('') + '</div>';
+      h += '<div class="actions">' + it.links.map(function(l){
+        return '<a class="btn' + (l.primary ? ' primary' : '') + '" href="' + esc(l.url) + '" rel="noopener" target="_blank">' + esc(l.label) + '</a>';
+      }).join('') + '</div>';
+      if (it.cmd) h += codeBlock(it.id + '-cmd', it.cmd, "Install / download");
       if (it.note) h += '<div class="note">' + esc(it.note) + '</div>';
     }
     h += '</article>';
@@ -841,7 +972,7 @@ __JSONLD__
 """
 
 
-def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
+def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -> str:
     lines = [
         "# B2B API & MCP Hub",
         "",
@@ -876,7 +1007,7 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
         lines.append(
             f"- [{r['name']}]({r['glamaURL']}): {r['description']} "
             f"Tools: {', '.join(r['tools'])}. Install from GitHub: `{r['install']}` (npm `{r['package']}` pending: `{r['npmInstall']}`). "
-            f"Glama: {r['glamaURL']} · GitHub: {r['githubURL']} · Status: GitHub public, Glama claimed (score C), npm publish pending."
+            f"Glama: {r['glamaURL']} ({r['glamaNote']}) · Release v{r['latestVersion']}: {r['releaseURL']} · GitHub: {r['githubURL']} · Status: GitHub public, Glama claimed, npm publish pending."
         )
     lines += ["", "## Automation Tools & Packs (2)", ""]
     for r in auto_recs:
@@ -886,19 +1017,24 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
         if r["note"]:
             extra += " " + r["note"]
         lines.append(f"- [{r['name']}]({r['siteURL'] or r['githubURL']}): {r['description']}{extra}")
+    lines += ["", "## Free Releases & Agent Skills (5)", ""]
+    for r in release_recs:
+        links = " · ".join(f"{l['label']}: {l['url']}" for l in r["links"])
+        lines.append(f"- [{r['name']}]({r['links'][0]['url']}): {r['description']} {r['kind']}. {links}. Note: {r['note']}")
     lines += [
         "",
         "## Status notes",
         "",
         "- All 12 B2B APIs are live on Render free tier (FastAPI, Swagger at /docs, OpenAPI at /openapi.json). Idle instances sleep after ~15 min; first call can take 30–60 s.",
         "- API.market listings are submitted and In Review. Store preview URLs return HTTP 404 to curl and auto-generated MCP endpoints return HTTP 404 (-32001) until each listing is approved.",
-        "- The 2 MCP servers are public on GitHub and claimed on Glama (release 1.0.0, quality score C). npm publish is pending, so install from GitHub: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`.",
+        "- The 2 MCP servers are public on GitHub and claimed on Glama (TDQS 4.1/5 (A), Discovery 83%); release v1.0.1 was published 2026-12-24 (Glama auto-release; the Glama page still shows v1.0.0 until its next build). npm publish is pending, so install from GitHub: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`.",
+        "- Free releases (GitHub Release novel20-v1.0.0, 2026-12-24): AI Coding Bugfix Sample dataset, JSON Diff Lens VS Code extension, Daily Metrics Note Obsidian plugin, Discord Alert Bot. Anti-Slop Agent Skills is live on Agensi, RuleSell and AIMarket24 (AIMX in review); technical write-up on Hashnode.",
         "",
     ]
     return "\n".join(lines)
 
 
-def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
+def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -> str:
     out = [
         "# B2B API & MCP Hub — full catalog",
         "",
@@ -977,7 +1113,8 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
             f"- **Tools:** {', '.join('`' + t + '`' for t in r['tools'])}",
             f"- **Install from GitHub (works now):** `{r['install']}`",
             f"- **Install after npm publish:** `{r['npmInstall']}`",
-            f"- **Glama listing (claimed, quality score C):** {r['glamaURL']}",
+            f"- **Glama listing (claimed; {r['glamaNote']}):** {r['glamaURL']}",
+            f"- **Latest release:** v{r['latestVersion']} — {r['releaseURL']}",
             f"- **GitHub:** {r['githubURL']}",
             f"- **Streamable HTTP:** `{r['httpMode']}` (POST /mcp, GET /health)",
             f"- **Status:** {r['status']}",
@@ -997,6 +1134,21 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
         if r["note"]:
             out.append(f"- **Note:** {r['note']}")
         out += [f"- **Tags:** {', '.join(r['tags'])}", "", "---", ""]
+    out += ["# Part 5 — Free releases & Agent Skills (5)", ""]
+    for i, r in enumerate(release_recs, 1):
+        out += [
+            f"## R{i}. {r['name']}",
+            "",
+            f"- **Kind:** {r['kind']}",
+            f"- **Description:** {r['description']}",
+        ]
+        for l in r["links"]:
+            out.append(f"- **{l['label']}:** {l['url']}")
+        if r.get("cmd"):
+            out += ["", "```bash", r["cmd"], "```", ""]
+        if r.get("note"):
+            out.append(f"- **Note:** {r['note']}")
+        out += [f"- **Tags:** {', '.join(r['tags'])}", "", "---", ""]
     out += [
         "# Status & honest limits",
         "",
@@ -1009,10 +1161,10 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs) -> str:
     return "\n".join(out)
 
 
-def build_apis_json(api_recs, actor_recs, mcp_recs, auto_recs) -> dict:
+def build_apis_json(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -> dict:
     return {
         "name": "B2B API & MCP Hub",
-        "description": "Searchable catalog of production B2B APIs, Apify Actors, MCP servers and automation packs.",
+        "description": "Searchable catalog of production B2B APIs, Apify Actors, MCP servers, automation packs and free open-source releases / Agent Skills.",
         "url": SITE,
         "repo": REPO,
         "specificationVersion": "1.0",
@@ -1024,7 +1176,8 @@ def build_apis_json(api_recs, actor_recs, mcp_recs, auto_recs) -> dict:
             "apifyActors": len(actor_recs),
             "mcpServers": len(mcp_recs),
             "automation": len(auto_recs),
-            "totalAssets": len(api_recs) + len(actor_recs) + len(mcp_recs) + len(auto_recs),
+            "releases": len(release_recs),
+            "totalAssets": len(api_recs) + len(actor_recs) + len(mcp_recs) + len(auto_recs) + len(release_recs),
             "documentedEndpoints": sum(len(r["endpoints"]) for r in api_recs),
         },
         "apis": [
@@ -1050,7 +1203,8 @@ def build_apis_json(api_recs, actor_recs, mcp_recs, auto_recs) -> dict:
                 "id": r["id"], "name": r["name"], "package": r["package"], "description": r["description"],
                 "tools": r["tools"], "upstream": r["upstream"], "install": r["install"],
                 "npmInstall": r["npmInstall"], "httpMode": r["httpMode"], "status": r["status"],
-                "github": r["githubURL"], "glama": r["glamaURL"],
+                "github": r["githubURL"], "glama": r["glamaURL"], "release": r.get("releaseURL"),
+                "latestVersion": r.get("latestVersion"), "glamaNote": r.get("glamaNote"),
             } for r in mcp_recs
         ],
         "automation": [
@@ -1058,6 +1212,12 @@ def build_apis_json(api_recs, actor_recs, mcp_recs, auto_recs) -> dict:
                 "id": r["id"], "name": r["name"], "description": r["description"], "site": r["siteURL"],
                 "github": r["githubURL"], "tiers": r["tiers"], "note": r["note"], "tags": r["tags"],
             } for r in auto_recs
+        ],
+        "releases": [
+            {
+                "id": r["id"], "name": r["name"], "description": r["description"], "kind": r["kind"],
+                "links": r["links"], "cmd": r["cmd"], "note": r["note"], "tags": r["tags"],
+            } for r in release_recs
         ],
     }
 
@@ -1075,7 +1235,7 @@ def _static_code_block(block_id: str, text: str, label: str) -> str:
 def _static_card(it: dict) -> str:
     """Server-side rendered card so non-JS crawlers and AI agents see every asset."""
     t = it["type"]
-    type_label = {"api": "B2B API", "actor": "Apify Actor", "mcp": "MCP Server", "automation": "Automation"}[t]
+    type_label = {"api": "B2B API", "actor": "Apify Actor", "mcp": "MCP Server", "automation": "Automation", "release": "Free Release"}[t]
     badges = f'<span class="badge type-{_esc(t)}">{_esc(type_label)}</span>'
     h = [f'<article class="card" id="{_esc(it["id"])}" data-type="{_esc(t)}">']
     if t == "api":
@@ -1147,7 +1307,7 @@ def _static_card(it: dict) -> str:
                                     "\n\n# Streamable HTTP (stateless): POST /mcp, GET /health\n" + it["httpMode"],
                                     "npx install command (stdio + Streamable HTTP)"))
         h.append(f'<div class="note">{_esc(it["status"])}</div>')
-    else:
+    elif t == "automation":
         badges += '<span class="badge live">Web tool · live</span>' if it.get("siteURL") else '<span class="badge live">GitHub · live</span>'
         h.append(f'<div class="card-head"><h2>{_esc(it["name"])}</h2><div class="badges">{badges}</div></div>')
         h.append(f'<p class="desc">{_esc(it["description"])}</p>')
@@ -1165,6 +1325,19 @@ def _static_card(it: dict) -> str:
             h.append('<div class="section-label">Gumroad tiers (live)</div><div class="tier-row">' + tiers + '</div>')
         if it.get("note"):
             h.append(f'<div class="note">{_esc(it["note"])}</div>')
+    else:
+        badges += f'<span class="badge">{_esc(it["kind"])}</span><span class="badge live">GitHub Release · live</span>'
+        h.append(f'<div class="card-head"><h2>{_esc(it["name"])}</h2><div class="badges">{badges}</div></div>')
+        h.append(f'<p class="desc">{_esc(it["description"])}</p>')
+        h.append('<div class="tags">' + "".join(f'<span class="tag">{_esc(x)}</span>' for x in it["tags"]) + '</div>')
+        links = "".join(
+            f'<a class="btn{" primary" if l.get("primary") else ""}" href="{_esc(l["url"])}" rel="noopener" target="_blank">{_esc(l["label"])}</a>'
+            for l in it["links"])
+        h.append('<div class="actions">' + links + '</div>')
+        if it.get("cmd"):
+            h.append(_static_code_block(it["id"] + "-cmd", it["cmd"], "Install / download"))
+        if it.get("note"):
+            h.append(f'<div class="note">{_esc(it["note"])}</div>')
     h.append('</article>')
     return "".join(h)
 
@@ -1174,14 +1347,15 @@ def main():
     actor_recs = [actor_record(a) for a in APIFY_ACTORS]
     mcp_recs = [mcp_record(m) for m in MCP_SERVERS]
     auto_recs = [automation_record(t) for t in AUTOMATION]
+    release_recs = [release_record(r) for r in RELEASES]
 
     # sanity: every API should have 5 documented endpoints (incl. service index + health)
     for r in api_recs:
         assert r["endpoints"], f"missing openapi endpoints for {r['slug']}"
 
-    items = api_recs + actor_recs + mcp_recs + auto_recs
+    items = api_recs + actor_recs + mcp_recs + auto_recs + release_recs
     payload = {"updated": UPDATED, "site": SITE, "repo": REPO, "items": items}
-    jsonld = build_jsonld(api_recs, actor_recs, mcp_recs, auto_recs)
+    jsonld = build_jsonld(api_recs, actor_recs, mcp_recs, auto_recs, release_recs)
 
     data_js = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     cards_html = "\n".join(_static_card(r) for r in items)
@@ -1194,10 +1368,10 @@ def main():
                 .replace("__DATA__", data_js))
     (ROOT / "index.html").write_text(html_out, encoding="utf-8")
 
-    apis = build_apis_json(api_recs, actor_recs, mcp_recs, auto_recs)
+    apis = build_apis_json(api_recs, actor_recs, mcp_recs, auto_recs, release_recs)
     (ROOT / "apis.json").write_text(json.dumps(apis, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (ROOT / "llms.txt").write_text(build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs) + "\n", encoding="utf-8")
-    (ROOT / "llms-full.txt").write_text(build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs) + "\n", encoding="utf-8")
+    (ROOT / "llms.txt").write_text(build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs, release_recs) + "\n", encoding="utf-8")
+    (ROOT / "llms-full.txt").write_text(build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs, release_recs) + "\n", encoding="utf-8")
 
     sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1215,7 +1389,8 @@ def main():
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 
     print(f"Built hub: {len(api_recs)} APIs ({sum(len(r['endpoints']) for r in api_recs)} endpoints), "
-          f"{len(actor_recs)} actors, {len(mcp_recs)} MCP servers, {len(auto_recs)} automation items -> {ROOT}")
+          f"{len(actor_recs)} actors, {len(mcp_recs)} MCP servers, {len(auto_recs)} automation items, "
+          f"{len(release_recs)} free releases -> {ROOT}")
 
 
 if __name__ == "__main__":

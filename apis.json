@@ -1,18 +1,19 @@
 {
   "name": "B2B API & MCP Hub",
-  "description": "Searchable catalog of production B2B APIs, Apify Actors, MCP servers and automation packs.",
+  "description": "Searchable catalog of production B2B APIs, Apify Actors, MCP servers, automation packs and free open-source releases / Agent Skills.",
   "url": "https://tehygh-hue.github.io/b2b-api-mcp-hub/",
   "repo": "https://github.com/tehygh-hue/b2b-api-mcp-hub",
   "specificationVersion": "1.0",
   "created": "2026-12-23",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "license": "MIT",
   "stats": {
     "apis": 12,
     "apifyActors": 5,
     "mcpServers": 2,
     "automation": 2,
-    "totalAssets": 21,
+    "releases": 5,
+    "totalAssets": 26,
     "documentedEndpoints": 60
   },
   "apis": [
@@ -1263,9 +1264,12 @@
       "install": "npx -y github:tehygh-hue/pipedream-n8n-mcp",
       "npmInstall": "npx -y @tehygh/pipedream-n8n-mcp",
       "httpMode": "MCP_TRANSPORT=http PORT=3000 npx -y github:tehygh-hue/pipedream-n8n-mcp",
-      "status": "GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/pipedream-n8n-mcp` (npm `@tehygh/pipedream-n8n-mcp` returns 404 until published).",
+      "status": "GitHub repo public (smoke 24/24, unit 19/19) · release v1.0.1 published 2026-12-24 (Glama auto-release; Glama page still shows v1.0.0 until its next build) · Glama listing claimed: TDQS 4.1/5 (A), Discovery 83% · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/pipedream-n8n-mcp` (npm `@tehygh/pipedream-n8n-mcp` returns 404 until published).",
       "github": "https://github.com/tehygh-hue/pipedream-n8n-mcp",
-      "glama": "https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp"
+      "glama": "https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp",
+      "release": "https://github.com/tehygh-hue/pipedream-n8n-mcp/releases/tag/v1.0.1",
+      "latestVersion": "1.0.1",
+      "glamaNote": "TDQS 4.1/5 (A) · Discovery 83%"
     },
     {
       "id": "regulatory-recall-mcp",
@@ -1283,9 +1287,12 @@
       "install": "npx -y github:tehygh-hue/regulatory-recall-mcp",
       "npmInstall": "npx -y @tehygh/regulatory-recall-mcp",
       "httpMode": "MCP_TRANSPORT=http PORT=3000 npx -y github:tehygh-hue/regulatory-recall-mcp",
-      "status": "GitHub repo public (smoke 24/24, unit 19/19) · Glama listing claimed, quality score C · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/regulatory-recall-mcp` (npm `@tehygh/regulatory-recall-mcp` returns 404 until published).",
+      "status": "GitHub repo public (smoke 24/24, unit 19/19) · release v1.0.1 published 2026-12-24 (Glama auto-release; Glama page still shows v1.0.0 until its next build) · Glama listing claimed: TDQS 4.1/5 (A), Discovery 83% · npm publish pending — install from GitHub now: `npx -y github:tehygh-hue/regulatory-recall-mcp` (npm `@tehygh/regulatory-recall-mcp` returns 404 until published).",
       "github": "https://github.com/tehygh-hue/regulatory-recall-mcp",
-      "glama": "https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp"
+      "glama": "https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp",
+      "release": "https://github.com/tehygh-hue/regulatory-recall-mcp/releases/tag/v1.0.1",
+      "latestVersion": "1.0.1",
+      "glamaNote": "TDQS 4.1/5 (A) · Discovery 83%"
     }
   ],
   "automation": [
@@ -1354,6 +1361,174 @@
         "recall",
         "slack",
         "automation"
+      ]
+    }
+  ],
+  "releases": [
+    {
+      "id": "ai-coding-bugfix-sample",
+      "name": "AI Coding Bugfix Sample — 50 Verified Bug → Fix Pairs (Python + JavaScript)",
+      "description": "50 realistic programming bugs paired with the corrected implementation, executable tests, root cause and explanation — 25 Python + 25 JavaScript, 182 executable assertions, 50/50 verified (buggy FAIL → fixed PASS).",
+      "kind": "Dataset · CC-BY-4.0",
+      "links": [
+        {
+          "label": "Download JSONL (50 records)",
+          "url": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/novel20-v1.0.0/ai_coding_bugfix_sample.jsonl",
+          "primary": true
+        },
+        {
+          "label": "Validation report",
+          "url": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/novel20-v1.0.0/validation_report.md"
+        },
+        {
+          "label": "Release novel20-v1.0.0",
+          "url": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0"
+        }
+      ],
+      "cmd": "curl -L -O https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/novel20-v1.0.0/ai_coding_bugfix_sample.jsonl",
+      "note": "50 records · 25 Python / 25 JS · 182 assertions · 49 categories · CC-BY-4.0 (attribution: \"AI Coding Bugfix Sample, 2026\"). Validation report ships with the release.",
+      "tags": [
+        "dataset",
+        "python",
+        "javascript",
+        "bug-fix",
+        "jsonl",
+        "verified-tests",
+        "cc-by-4.0",
+        "benchmark"
+      ]
+    },
+    {
+      "id": "json-diff-lens",
+      "name": "JSON Diff Lens — VS Code extension (safe redacted cURL, JSON & .env masking)",
+      "description": "One-command redaction toolkit for VS Code: turn \"Copy as cURL\" into a masked cURL, redact JSON / YAML / .env secrets, diff two .env files without revealing values, and scan a document for secret-like material. 100% local.",
+      "kind": "VS Code extension · 0.1.0 · MIT",
+      "links": [
+        {
+          "label": "Download json-diff-lens-0.1.0.vsix",
+          "url": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/novel20-v1.0.0/json-diff-lens-0.1.0.vsix",
+          "primary": true
+        },
+        {
+          "label": "Release novel20-v1.0.0",
+          "url": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0"
+        }
+      ],
+      "cmd": "code --install-extension json-diff-lens-0.1.0.vsix",
+      "note": "5 commands · 3 settings · 2 keybindings · 48 unit tests · VS Code 1.85+ · zero network calls and no telemetry.",
+      "tags": [
+        "vscode",
+        "extension",
+        "redact",
+        "curl",
+        "json",
+        "env",
+        "secrets",
+        "privacy"
+      ]
+    },
+    {
+      "id": "daily-metrics-note",
+      "name": "Daily Metrics Note — Obsidian plugin (local-only KPI / spending / habit dashboard)",
+      "description": "Turns the numbers you already write in your daily note (frontmatter or inline bullets) into a styled dashboard note: KPI cards, a spending card with sparkline, and a habit streak table across 7 / 30 / 90-day windows.",
+      "kind": "Obsidian plugin · 1.0.0 · MIT",
+      "links": [
+        {
+          "label": "Download obsidian-daily-metrics-note-1.0.0.zip",
+          "url": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/novel20-v1.0.0/obsidian-daily-metrics-note-1.0.0.zip",
+          "primary": true
+        },
+        {
+          "label": "Release novel20-v1.0.0",
+          "url": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0"
+        }
+      ],
+      "cmd": "unzip obsidian-daily-metrics-note-1.0.0.zip -d \"<vault>/.obsidian/plugins/\"\n# Obsidian → Settings → Community plugins → Reload → enable Daily Metrics Note",
+      "note": "22 unit tests · minAppVersion 1.5.0 · zero network · zip contains manifest.json, main.js, styles.css, versions.json, README, LICENSE.",
+      "tags": [
+        "obsidian",
+        "plugin",
+        "dashboard",
+        "kpi",
+        "habits",
+        "spending",
+        "daily-notes",
+        "markdown"
+      ]
+    },
+    {
+      "id": "discord-alert-bot",
+      "name": "Discord Alert Bot — RSS + GitHub Releases + Web-Page Change alerts (3-line summaries)",
+      "description": "Self-hosted Discord bot for crypto / airdrop / research communities: watches RSS/Atom feeds, GitHub Releases and any HTML/JSON page, and posts a 3-line alert per new item with SQLite dedupe, keyword filters and per-source channels.",
+      "kind": "Self-hosted bot · 1.0.0 · MIT",
+      "links": [
+        {
+          "label": "Download discord-alert-bot-1.0.0.zip",
+          "url": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/novel20-v1.0.0/discord-alert-bot-1.0.0.zip",
+          "primary": true
+        },
+        {
+          "label": "Release novel20-v1.0.0",
+          "url": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0"
+        }
+      ],
+      "cmd": "unzip discord-alert-bot-1.0.0.zip && cd discord-alert-bot && cp .env.example .env\ndocker compose up -d --build",
+      "note": "Node 22+ · discord.js 14 · node:sqlite · Dockerfile + docker-compose + systemd unit · 55 tests · offline dry-run (npm run dry-run).",
+      "tags": [
+        "discord",
+        "bot",
+        "rss",
+        "github-releases",
+        "monitoring",
+        "alerts",
+        "docker",
+        "sqlite",
+        "automation"
+      ]
+    },
+    {
+      "id": "anti-slop-agent-skills",
+      "name": "Anti-Slop Agent Skills — Free Pack (2 Claude Code / Cursor / Codex skills)",
+      "description": "Two MIT Agent Skills (SKILL.md) that strip AI slop from landing pages (saas-landing-anti-slop) and Show HN posts (show-hn-draft), each with a tested before → after. Live on Agensi, RuleSell and AIMarket24.",
+      "kind": "Agent Skills · Free Pack · MIT",
+      "links": [
+        {
+          "label": "Agensi listing · LIVE",
+          "url": "https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills",
+          "primary": true
+        },
+        {
+          "label": "RuleSell listing · LIVE",
+          "url": "https://www.rulesell.com/r/anti-slop-agent-skills-landing-page-show-hn-free-pack"
+        },
+        {
+          "label": "AIMarket24 listing · LIVE ($1)",
+          "url": "https://aimarket24.pro/listing/anti-slop-agent-skills-free-pack-2-skills-for-claude-code-cu-25d859"
+        },
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/tehygh-hue/anti-slop-agent-skills"
+        },
+        {
+          "label": "Preview store",
+          "url": "https://tehygh-hue.github.io/anti-slop-agent-skills/"
+        },
+        {
+          "label": "Write-up (Hashnode)",
+          "url": "https://shipitreviewed.hashnode.dev/two-mcp-servers-and-two-claude-skills-what-passed-glama-and-marketplace-review-and-what-got-rejected"
+        }
+      ],
+      "cmd": "curl -fsSL https://raw.githubusercontent.com/tehygh-hue/anti-slop-agent-skills/main/install.sh | bash -s all",
+      "note": "Marketplace status 2026-12-24: Agensi · LIVE (1 live, 0 pending) · RuleSell · LIVE (Free Pack) · AIMarket24 · LIVE at $1 (site minimum; payout not connected) · AIMX · in review (free v1.1.0).",
+      "tags": [
+        "agent-skills",
+        "claude-code",
+        "cursor",
+        "codex",
+        "landing-page",
+        "show-hn",
+        "anti-slop",
+        "skill.md"
       ]
     }
   ]

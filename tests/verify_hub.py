@@ -7,7 +7,8 @@ Checks
      script/font dependencies, JSON-LD parses and contains DataCatalog +
      SoftwareApplication entries for every API.
   3. apis.json parses and has the expected counts (12 APIs, 5 actors, 2 MCP
-     servers, 2 automation items, 5 documented endpoints per API, Free/Pro/Ultra).
+     servers, 2 automation items, 5 free releases / Agent Skills, 5 documented
+     endpoints per API, Free/Pro/Ultra).
   4. sitemap.xml parses; robots.txt points at the sitemap.
   5. llms.txt / llms-full.txt mention every API slug/name and actor.
   6. No private data leaks (email addresses, console IDs, server IDs, tokens).
@@ -92,7 +93,7 @@ def local_checks():
     check("prefers-color-scheme" in html_text and "data-theme" in html_text, "dark/light theme support present")
     check("navigator.clipboard" in html_text and "data-copy" in html_text, "one-click copy handlers present")
     check('id="q"' in html_text and 'id="filters"' in html_text, "search input + category filters present")
-    check(html_text.count('<article class="card"') >= 21, "static cards pre-rendered for non-JS crawlers",
+    check(html_text.count('<article class="card"') >= 26, "static cards pre-rendered for non-JS crawlers",
           f"{html_text.count('<article class=\"card\"')} article occurrences (incl. JS template)")
 
     # JSON-LD
@@ -104,7 +105,7 @@ def local_checks():
             graph = ld.get("@graph", [])
             types = [n.get("@type") for n in graph]
             apps = [n for n in graph if n.get("@type") == "SoftwareApplication"]
-            ld_ok = ("DataCatalog" in types) and len(apps) >= 19
+            ld_ok = ("DataCatalog" in types) and len(apps) >= 24
             check(ld_ok, "JSON-LD valid (DataCatalog + SoftwareApplication)", f"{len(graph)} graph nodes, {len(apps)} SoftwareApplication")
         except Exception as e:  # noqa: BLE001
             check(False, "JSON-LD valid", str(e))
@@ -130,7 +131,10 @@ def local_checks():
     check(len(apis.get("apifyActors", [])) == 5, "5 Apify Actors")
     check(len(apis.get("mcpServers", [])) == 2, "2 MCP servers")
     check(len(apis.get("automation", [])) == 2, "2 automation items")
-    check(stats.get("totalAssets") == 21, "total assets = 21", str(stats.get("totalAssets")))
+    check(len(apis.get("releases", [])) == 5, "5 free releases / Agent Skills", str(len(apis.get("releases", []))))
+    check(all(r.get("id") and r.get("name") and r.get("links") for r in apis.get("releases", [])),
+          "every release has id, name and at least one link")
+    check(stats.get("totalAssets") == 26, "total assets = 26", str(stats.get("totalAssets")))
     bad_ep = [a["id"] for a in apis["apis"] if len(a.get("operations", [])) != 5]
     check(not bad_ep, "every API documents 5 endpoints (service index, health, 3 operations)", f"bad={bad_ep}")
     bad_price = [a["id"] for a in apis["apis"]
@@ -146,7 +150,8 @@ def local_checks():
     if embedded:
         emb_ids = {i["id"] for i in embedded["items"]}
         api_ids = {a["id"] for a in apis["apis"]} | {a["id"] for a in apis["apifyActors"]} | \
-                  {a["id"] for a in apis["mcpServers"]} | {a["id"] for a in apis["automation"]}
+                  {a["id"] for a in apis["mcpServers"]} | {a["id"] for a in apis["automation"]} | \
+                  {a["id"] for a in apis["releases"]}
         check(emb_ids == api_ids, "embedded hub-data ids match apis.json", f"diff={emb_ids ^ api_ids}")
 
     print("\n== 4. sitemap.xml & robots.txt ==")
@@ -170,6 +175,19 @@ def local_checks():
     check(not missing_actors, "llms-full.txt lists all 5 Apify Actor store URLs", f"missing={missing_actors}")
     check(all(m["package"] in llms for m in apis["mcpServers"]), "llms.txt lists both MCP packages")
     check("In Review" in llms and "404" in llms, "llms.txt records API.market In Review / 404 honestly")
+    missing_rel_llms = [r["id"] for r in apis["releases"] if r["name"] not in llms or r["links"][0]["url"] not in llms]
+    check(not missing_rel_llms, "llms.txt lists all 5 free releases (name + primary link)", f"missing={missing_rel_llms}")
+    missing_rel_full = [r["id"] for r in apis["releases"] if any(l["url"] not in llms_full for l in r["links"])]
+    check(not missing_rel_full, "llms-full.txt lists every release link", f"missing={missing_rel_full}")
+    ext_ok = all(u in llms_full for u in (
+        "https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills",
+        "https://www.rulesell.com/r/anti-slop-agent-skills-landing-page-show-hn-free-pack",
+        "https://aimarket24.pro/listing/anti-slop-agent-skills-free-pack-2-skills-for-claude-code-cu-25d859",
+        "https://shipitreviewed.hashnode.dev/",
+    ))
+    check(ext_ok, "llms-full.txt records Anti-Slop LIVE listings (Agensi / RuleSell / AIMarket24) + Hashnode write-up")
+    check("v1.0.1" in llms_full and "Glama" in llms,
+          "llms.txt / llms-full.txt record Glama v1.0.1 releases")
 
     print("\n== 6. Private-data leak scan ==")
     hay = "\n".join((ROOT / f).read_text(encoding="utf-8") for f in REQUIRED if (ROOT / f).exists())
@@ -222,6 +240,15 @@ def classify(apis: dict):
             rows.append(("GitHub", f"{a['id']} repo", a["github"], "GET", "live"))
         for t in a.get("tiers", []):
             rows.append(("Automation · Gumroad", f"{a['id']} {t['price']}", t["url"], "GET", "live"))
+    for r in apis.get("releases", []):
+        for l in r.get("links", []):
+            if l["url"].startswith("https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/"):
+                rows.append(("GitHub Release · novel20-v1.0.0", f"{r['id']} → {l['label']}", l["url"], "GET", "live"))
+            else:
+                rows.append(("External listing / article", f"{r['id']} → {l['label']}", l["url"], "GET", "external"))
+    for m in apis["mcpServers"]:
+        if m.get("release"):
+            rows.append(("GitHub", f"{m['id']} release", m["release"], "GET", "live"))
     # Known-pending / pre-launch URLs (recorded honestly, not counted as failures)
     for a in apis["apis"]:
         rows.append(("API.market store (In Review preview)", a["id"], a["apiMarket"], "GET", "pending-listing"))
@@ -277,6 +304,7 @@ def http_checks(apis: dict, expect_hub_200: bool, timeout: int, retries: int = 1
     print("   · API.market auto-generated MCP endpoints return 404 (-32001) before approval (expected; POST checked).")
     print("   · npm registry returns 404 for both MCP packages until they are published (known pending).")
     print("   · Render free instances sleep after ~15 min idle; the first call can time out and is retried once.")
+    print("   · External listings (Agensi / RuleSell / AIMarket24 / Hashnode) are advisory — third-party sites may rate-limit curl.")
 
     # hard failures: expected-live URL not 2xx
     live_fail = [r for r in out if r["expected"] == "live" and not (200 <= r["status"] < 300)]
