@@ -4,7 +4,7 @@ A single, searchable developer catalog of our production B2B monetization assets
 
 | Asset type | Count | What it is |
 | --- | ---: | --- |
-| **B2B APIs** | 12 | FastAPI services on Render (OpenAPI 3.1, Swagger `/docs`), listed on API.market as *In Review*, with auto-generated MCP endpoints |
+| **B2B APIs** | 12 | FastAPI services on Render (OpenAPI 3.1, Swagger `/docs`) with auto-generated MCP endpoints — **1 LIVE on API.market** (US Sanctions & OFAC SDN Screening API), 11 *In Review* |
 | **Apify Actors** | 5 | Pay-per-event Actors live on the Apify Store |
 | **MCP servers** | 2 | `@tehygh/pipedream-n8n-mcp` and `@tehygh/regulatory-recall-mcp` — public GitHub repos, Glama listings claimed (TDQS 4.1/5 (A), Discovery 83%), release v1.0.1 (2026-12-24), npm publish pending (install from GitHub: `npx -y github:tehygh-hue/<repo>`) |
 | **Automation packs** | 2 | Pipedream→n8n Migration Kit (free browser tool; paid batch $9/$19/$29 → waitlist) and the n8n Change-Alert Pack (free 2-workflow starter; Pro $19 / Agency $49 → waitlist) |
@@ -38,6 +38,10 @@ python3 tests/verify_hub.py --strict-http --save      # additionally fail if any
 ```
 
 No third-party Python packages are required (standard library only).
+
+## Status (2026-12-26)
+
+- **OFAC Sanctions Screening API is LIVE on API.market** (approved 2026-12-25): https://api.market/store/workflowrefugee/ofac-sanctions-screening — Free $0 (50 calls HARD) · Pro $19/mo (1,000) · Ultra $49/mo (5,000) · PAYG $0.0228/call. Its MCP endpoint is live (`https://prod.api.market/api/mcp/workflowrefugee/ofac-sanctions-screening`, key header `x-api-market-key`). It is promoted to the top of the hub with a **LIVE NOW on API.market** band and card; the other 11 listings are still *In Review* (store preview 404 until approval). Verified: `verify_hub.py --save` 45/45 PASS (live store 200, live MCP 200, 11×In Review store/MCP 404 as expected).
 
 ## Status (2026-12-25)
 
