@@ -5,7 +5,7 @@
   "repo": "https://github.com/tehygh-hue/b2b-api-mcp-hub",
   "specificationVersion": "1.0",
   "created": "2026-12-23",
-  "modified": "2026-12-25",
+  "modified": "2026-12-26",
   "license": "MIT",
   "stats": {
     "apis": 12,
@@ -17,6 +17,97 @@
     "documentedEndpoints": 60
   },
   "apis": [
+    {
+      "id": "ofac-sanctions-screening",
+      "name": "US Sanctions & OFAC SDN Screening API",
+      "slug": "ofac-sanctions-screening",
+      "description": "Fuzzy-screen names, crypto wallets, IMOs and vessels against the official OFAC SDN list: 0–100 score, decision.",
+      "tagline": "Fuzzy-screen people, companies, vessels, aircraft and crypto wallets against the official U.S. Treasury OFAC SDN list — 0–100 match score, instant decision, MCP-ready",
+      "category": "Finance / Compliance",
+      "tags": [
+        "ofac",
+        "sdn",
+        "sanctions",
+        "sanctions-screening",
+        "aml",
+        "kyc",
+        "compliance",
+        "treasury",
+        "fuzzy-matching",
+        "crypto-address",
+        "vessel",
+        "mcp"
+      ],
+      "baseURL": "https://ofac-sanctions-screening-api.onrender.com",
+      "docs": "https://ofac-sanctions-screening-api.onrender.com/docs",
+      "openapi": "https://ofac-sanctions-screening-api.onrender.com/openapi.json",
+      "health": "https://ofac-sanctions-screening-api.onrender.com/health",
+      "apiMarket": "https://api.market/store/workflowrefugee/ofac-sanctions-screening",
+      "mcp": "https://prod.api.market/api/mcp/workflowrefugee/ofac-sanctions-screening",
+      "github": "https://github.com/tehygh-hue/ofac-sanctions-screening-api",
+      "status": {
+        "render": "live",
+        "apiMarketLive": true,
+        "apiMarket": "LIVE on API.market — subscribe now (Free $0 · 50 calls HARD · Pro $19/mo · Ultra $49/mo · PAYG $0.0228/call)",
+        "mcp": "LIVE — Streamable HTTP; tool calls need the API.market key header x-api-market-key"
+      },
+      "pricing": [
+        {
+          "plan": "Free trial",
+          "price": "$0",
+          "period": "",
+          "quota": "50 calls / 7 days",
+          "note": "Hard cap — no overage calls; all 5 endpoints"
+        },
+        {
+          "plan": "Pro",
+          "price": "$19",
+          "period": "/mo",
+          "quota": "1,000 requests / month",
+          "note": "Hard cap — stops when quota is used"
+        },
+        {
+          "plan": "Ultra",
+          "price": "$49",
+          "period": "/mo",
+          "quota": "5,000 requests / month",
+          "note": "Hard cap — stops when quota is used"
+        }
+      ],
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/",
+          "operationId": "service_index",
+          "summary": "Service index"
+        },
+        {
+          "method": "GET",
+          "path": "/health",
+          "operationId": "health_check",
+          "summary": "Health check"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/screen",
+          "operationId": "ofac_screen",
+          "summary": "Screen one name against the OFAC SDN list"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/batch-screen",
+          "operationId": "ofac_batch_screen",
+          "summary": "Screen up to 50 names against the OFAC SDN list in one call"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/programs",
+          "operationId": "ofac_programs",
+          "summary": "OFAC sanctions programs with entry counts and SDN list metadata"
+        }
+      ],
+      "x-curl-sample": "curl -X POST \"https://ofac-sanctions-screening-api.onrender.com/v1/screen\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $API_MARKET_KEY\" \\\n  -d '{\"name\": \"Vladimir Putin\"}'"
+    },
     {
       "id": "workflow-refugee-audit",
       "name": "Workflow Refugee Converter & Audit API",
@@ -43,7 +134,8 @@
       "github": "https://github.com/tehygh-hue/workflow-refugee-audit-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -131,7 +223,8 @@
       "github": "https://github.com/tehygh-hue/us-compliance-recall-risk-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -219,7 +312,8 @@
       "github": "https://github.com/tehygh-hue/dependency-patch-priority-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -306,7 +400,8 @@
       "github": "https://github.com/tehygh-hue/federal-register-change-diff-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -393,7 +488,8 @@
       "github": "https://github.com/tehygh-hue/usaspending-recompete-radar-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -482,7 +578,8 @@
       "github": "https://github.com/tehygh-hue/sec-8k-signals-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -570,7 +667,8 @@
       "github": "https://github.com/tehygh-hue/clinical-trials-radar-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -631,96 +729,6 @@
       "x-curl-sample": "curl -s \"https://clinical-trials-radar-api.onrender.com/v1/overdue-results?limit=10\" \\\n  -H \"Authorization: Bearer $API_MARKET_KEY\""
     },
     {
-      "id": "ofac-sanctions-screening",
-      "name": "US Sanctions & OFAC SDN Screening API",
-      "slug": "ofac-sanctions-screening",
-      "description": "Fuzzy-screen names, crypto wallets, IMOs and vessels against the official OFAC SDN list: 0–100 score, decision.",
-      "tagline": "Fuzzy-screen people, companies, vessels, aircraft and crypto wallets against the official U.S. Treasury OFAC SDN list — 0–100 match score, instant decision, MCP-ready",
-      "category": "Finance / Compliance",
-      "tags": [
-        "ofac",
-        "sdn",
-        "sanctions",
-        "sanctions-screening",
-        "aml",
-        "kyc",
-        "compliance",
-        "treasury",
-        "fuzzy-matching",
-        "crypto-address",
-        "vessel",
-        "mcp"
-      ],
-      "baseURL": "https://ofac-sanctions-screening-api.onrender.com",
-      "docs": "https://ofac-sanctions-screening-api.onrender.com/docs",
-      "openapi": "https://ofac-sanctions-screening-api.onrender.com/openapi.json",
-      "health": "https://ofac-sanctions-screening-api.onrender.com/health",
-      "apiMarket": "https://api.market/store/workflowrefugee/ofac-sanctions-screening",
-      "mcp": "https://prod.api.market/api/mcp/workflowrefugee/ofac-sanctions-screening",
-      "github": "https://github.com/tehygh-hue/ofac-sanctions-screening-api",
-      "status": {
-        "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
-        "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
-      },
-      "pricing": [
-        {
-          "plan": "Free trial",
-          "price": "$0",
-          "period": "",
-          "quota": "50 calls / 7 days",
-          "note": "Hard cap — no overage calls; all 5 endpoints"
-        },
-        {
-          "plan": "Pro",
-          "price": "$19",
-          "period": "/mo",
-          "quota": "1,000 requests / month",
-          "note": "Hard cap — stops when quota is used"
-        },
-        {
-          "plan": "Ultra",
-          "price": "$49",
-          "period": "/mo",
-          "quota": "5,000 requests / month",
-          "note": "Hard cap — stops when quota is used"
-        }
-      ],
-      "operations": [
-        {
-          "method": "GET",
-          "path": "/",
-          "operationId": "service_index",
-          "summary": "Service index"
-        },
-        {
-          "method": "GET",
-          "path": "/health",
-          "operationId": "health_check",
-          "summary": "Health check"
-        },
-        {
-          "method": "POST",
-          "path": "/v1/screen",
-          "operationId": "ofac_screen",
-          "summary": "Screen one name against the OFAC SDN list"
-        },
-        {
-          "method": "POST",
-          "path": "/v1/batch-screen",
-          "operationId": "ofac_batch_screen",
-          "summary": "Screen up to 50 names against the OFAC SDN list in one call"
-        },
-        {
-          "method": "GET",
-          "path": "/v1/programs",
-          "operationId": "ofac_programs",
-          "summary": "OFAC sanctions programs with entry counts and SDN list metadata"
-        }
-      ],
-      "x-curl-sample": "curl -X POST \"https://ofac-sanctions-screening-api.onrender.com/v1/screen\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $API_MARKET_KEY\" \\\n  -d '{\"name\": \"Vladimir Putin\"}'"
-    },
-    {
       "id": "supply-chain-hazard",
       "name": "US Supply-Chain Disruption & Hazard Alert API",
       "slug": "supply-chain-hazard",
@@ -750,7 +758,8 @@
       "github": "https://github.com/tehygh-hue/supply-chain-hazard-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -842,7 +851,8 @@
       "github": "https://github.com/tehygh-hue/stack-eol-risk-radar-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -935,7 +945,8 @@
       "github": "https://github.com/tehygh-hue/domain-trust-radar-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [
@@ -1028,7 +1039,8 @@
       "github": "https://github.com/tehygh-hue/oss-license-compliance-api",
       "status": {
         "render": "live",
-        "apiMarket": "In Review (preview; returns 404 via curl until approved)",
+        "apiMarketLive": false,
+        "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
         "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)"
       },
       "pricing": [

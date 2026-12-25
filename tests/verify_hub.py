@@ -204,10 +204,14 @@ def local_checks():
 # --------------------------------------------------------------------------- http
 
 
-def fetch(url: str, method: str = "GET", timeout: int = 45, body: bytes | None = None):
-    req = urllib.request.Request(url, method=method, data=body, headers={
-        "User-Agent": UA, "Accept": "*/*",
-        "Content-Type": "application/json"} if body else {"User-Agent": UA, "Accept": "*/*"})
+def fetch(url: str, method: str = "GET", timeout: int = 45, body: bytes | None = None,
+          extra_headers: dict | None = None):
+    headers = {"User-Agent": UA, "Accept": "*/*"}
+    if body:
+        headers["Content-Type"] = "application/json"
+    if extra_headers:
+        headers.update(extra_headers)
+    req = urllib.request.Request(url, method=method, data=body, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = r.read(2048)
@@ -249,10 +253,14 @@ def classify(apis: dict):
     for m in apis["mcpServers"]:
         if m.get("release"):
             rows.append(("GitHub", f"{m['id']} release", m["release"], "GET", "live"))
-    # Known-pending / pre-launch URLs (recorded honestly, not counted as failures)
+    # LIVE listings must be 2xx; In Review previews are recorded honestly as pending.
     for a in apis["apis"]:
-        rows.append(("API.market store (In Review preview)", a["id"], a["apiMarket"], "GET", "pending-listing"))
-        rows.append(("API.market MCP (pre-approval)", a["id"], a["mcp"], "POST", "pending-mcp"))
+        if a.get("status", {}).get("apiMarketLive"):
+            rows.append(("API.market store · LIVE", a["id"], a["apiMarket"], "GET", "live"))
+            rows.append(("API.market MCP · LIVE", a["id"], a["mcp"], "POST", "live-mcp"))
+        else:
+            rows.append(("API.market store (In Review preview)", a["id"], a["apiMarket"], "GET", "pending-listing"))
+            rows.append(("API.market MCP (pre-approval)", a["id"], a["mcp"], "POST", "pending-mcp"))
     for m in apis["mcpServers"]:
         rows.append(("npm registry (publish pending)", m["package"],
                      "https://registry.npmjs.org/" + m["package"].replace("/", "%2F"), "GET", "pending-npm"))
@@ -268,13 +276,14 @@ def http_checks(apis: dict, expect_hub_200: bool, timeout: int, retries: int = 1
     def run(row):
         group, label, url, method, expected = row
         body = payload if method == "POST" else None
-        status, snippet = fetch(url, method, timeout, body)
+        extra = {"Accept": "application/json, text/event-stream"} if method == "POST" else None
+        status, snippet = fetch(url, method, timeout, body, extra)
         # Retry once on Render cold-start timeouts / 502 for expected-live endpoints
-        if expected == "live" and (status in (0, 502, 503, 504)):
-            status, snippet = fetch(url, method, timeout, body)
+        if expected in ("live", "live-mcp") and (status in (0, 502, 503, 504)):
+            status, snippet = fetch(url, method, timeout, body, extra)
         if expected == "live" and status in (403, 429) and ("apify.com" in url or "github.com" in url):
             # try a plain curl-like fallback once
-            status, snippet = fetch(url, method, timeout, body)
+            status, snippet = fetch(url, method, timeout, body, extra)
         return {"group": group, "label": label, "url": url, "method": method,
                 "expected": expected, "status": status, "snippet": snippet[:160].replace("\n", " ")}
 
@@ -300,14 +309,14 @@ def http_checks(apis: dict, expect_hub_200: bool, timeout: int, retries: int = 1
         print(f"  {gname:42s} {g['ok']:>9d}  {g['total']:>5d}  {st}")
 
     print("\n  Notes:")
-    print("   · API.market store previews return 404 to curl while listings are In Review (expected).")
-    print("   · API.market auto-generated MCP endpoints return 404 (-32001) before approval (expected; POST checked).")
+    print("   · API.market LIVE (OFAC): store page and MCP endpoint must be 2xx (counted as expected-live).")
+    print("   · API.market In Review: store previews return 404 and MCP endpoints return 404 (-32001) until approval (expected).")
     print("   · npm registry returns 404 for both MCP packages until they are published (known pending).")
     print("   · Render free instances sleep after ~15 min idle; the first call can time out and is retried once.")
     print("   · External listings (Agensi / RuleSell / AIMarket24 / Hashnode) are advisory — third-party sites may rate-limit curl.")
 
     # hard failures: expected-live URL not 2xx
-    live_fail = [r for r in out if r["expected"] == "live" and not (200 <= r["status"] < 300)]
+    live_fail = [r for r in out if r["expected"] in ("live", "live-mcp") and not (200 <= r["status"] < 300)]
     hub = [r for r in out if r["expected"] == "hub"]
     hub_status = hub[0]["status"] if hub else None
     if expect_hub_200:

@@ -23,8 +23,8 @@ ORG = "https://github.com/tehygh-hue"
 WAITLIST_URL = REPO + "/issues/1"
 APIFY_STORE = "https://apify.com/ecru_jaguar"
 AGENSI_FREE = "https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills"
-UPDATED = "2026-12-25"
-BUILD_STAMP = "2026-12-25T00:45:00+09:00"
+UPDATED = "2026-12-26"
+BUILD_STAMP = "2026-12-26T03:30:00+09:00"
 
 API_MARKET_BASE = "https://api.market/store/workflowrefugee/"
 MCP_BASE = "https://prod.api.market/api/mcp/workflowrefugee/"
@@ -39,6 +39,13 @@ PRICING = [
 ]
 # domain-trust-radar carries a 100-call free trial; every other API has 50.
 FREE_TRIAL_CALLS = {"domain-trust-radar": 100}
+# APIs approved and LIVE (purchasable) on API.market. Every other API is In Review.
+API_MARKET_LIVE = {"ofac-sanctions-screening"}
+OFAC_LIVE_URL = API_MARKET_BASE + "ofac-sanctions-screening"
+
+
+def is_live(a: dict) -> bool:
+    return a["slug"] in API_MARKET_LIVE
 
 
 def pricing_for(a: dict) -> list[dict]:
@@ -431,11 +438,21 @@ def api_record(a: dict) -> dict:
         "apiMarketURL": API_MARKET_BASE + a["slug"],
         "mcpURL": MCP_BASE + a["slug"],
         "githubURL": f"https://github.com/tehygh-hue/{a['repo']}",
-        "status": {
-            "render": "live",
-            "apiMarket": "In Review (preview; returns 404 via curl until approved)",
-            "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)",
-        },
+        "status": (
+            {
+                "render": "live",
+                "apiMarketLive": True,
+                "apiMarket": "LIVE on API.market — subscribe now (Free $0 · 50 calls HARD · Pro $19/mo · Ultra $49/mo · PAYG $0.0228/call)",
+                "mcp": "LIVE — Streamable HTTP; tool calls need the API.market key header x-api-market-key",
+            }
+            if is_live(a)
+            else {
+                "render": "live",
+                "apiMarketLive": False,
+                "apiMarket": "In Review (not yet purchasable; preview returns 404 via curl until approved)",
+                "mcp": "Auto-generated; activates after API.market approval (HTTP 404 -32001 before)",
+            }
+        ),
         "endpoints": load_openapi_endpoints(a["dir"]),
         "pricing": pricing_for(a),
         "curl": build_curl(a),
@@ -539,6 +556,7 @@ def build_jsonld(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -> 
             "url": r["docsURL"],
             "sameAs": [r["githubURL"], r["apiMarketURL"]],
             "keywords": ", ".join(r["tags"]),
+            "availability": "https://schema.org/InStock" if r["status"].get("apiMarketLive") else "https://schema.org/PreOrder",
             "offers": [
                 {"@type": "Offer", "name": p["plan"], "price": p["price"].replace("$", ""),
                  "priceCurrency": "USD", "description": f'{p["quota"]} — {p["note"]}'}
@@ -649,6 +667,10 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .cta-col h2{font-size:15px;margin:0 0 4px}
 .cta-col p{font-size:13px;color:var(--muted);margin:0 0 8px}
 .cta-col .actions{margin:8px 0 0}
+.live-now{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(135deg,color-mix(in srgb,var(--green) 16%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--green) 55%,var(--border));border-radius:14px;padding:14px 18px;margin:8px 0 12px}
+.live-now h2{margin:6px 0 4px;font-size:17px;line-height:1.3}
+.live-now p{margin:0;color:var(--muted);font-size:13.5px;max-width:760px}
+.live-now .actions{margin:0}
 .cta-line{margin-top:12px;font-size:13px;color:var(--muted);border-top:1px dashed var(--border);padding-top:10px}
 .cta-line a{color:var(--accent)}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
@@ -756,6 +778,18 @@ __JSONLD__
     <div class="stats" id="stats"></div>
   </section>
 
+  <section class="live-now" id="live-now" aria-label="LIVE NOW on API.market">
+    <div>
+      <span class="badge live">● LIVE NOW on API.market</span>
+      <h2>US Sanctions &amp; OFAC SDN Screening API — approved &amp; purchasable now</h2>
+      <p>Fuzzy-screen people, companies, vessels, aircraft and crypto wallets against the official U.S. Treasury OFAC SDN list — 0–100 match score, instant BLOCK / MANUAL_REVIEW / CLEAR decision, MCP endpoint live. <strong>Free $0 (50 calls HARD) · Pro $19/mo · Ultra $49/mo · PAYG $0.0228/call.</strong> The other 11 APIs are still in review.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://api.market/store/workflowrefugee/ofac-sanctions-screening" rel="noopener" target="_blank">Subscribe on API.market · LIVE →</a>
+      <a class="btn" href="#ofac-sanctions-screening">Details</a>
+    </div>
+  </section>
+
   <section class="cta-band" aria-label="Start free, upgrade when ready">
     <div class="cta-col">
       <h2>1 · Start free</h2>
@@ -768,9 +802,10 @@ __JSONLD__
     </div>
     <div class="cta-col">
       <h2>2 · Upgrade when you need more</h2>
-      <p>12 B2B APIs (Free trial → Pro $19/mo → Ultra $49/mo, API.market In Review), 5 Apify Actors live (pay-per-event) and paid packs (checkout opening soon).</p>
+      <p>1 B2B API LIVE on API.market now (OFAC Sanctions Screening · Free → Pro $19/mo → Ultra $49/mo), 11 more In Review · 5 Apify Actors live (pay-per-event) · paid packs (checkout opening soon).</p>
       <div class="actions">
-        <a class="btn primary" href="https://apify.com/ecru_jaguar" rel="noopener" target="_blank">Apify Store · live</a>
+        <a class="btn primary" href="https://api.market/store/workflowrefugee/ofac-sanctions-screening" rel="noopener" target="_blank">OFAC API · LIVE on API.market</a>
+        <a class="btn" href="https://apify.com/ecru_jaguar" rel="noopener" target="_blank">Apify Store · live</a>
         <a class="btn" href="https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1" rel="noopener" target="_blank">Paid pack waitlist →</a>
         <a class="btn" href="#cards">Browse paid assets</a>
       </div>
@@ -790,8 +825,8 @@ __JSONLD__
   <div class="empty" id="empty" hidden>No assets match your search.</div>
 
   <footer>
-    <p><strong>Verified:</strong> __UPDATED__ · 12 B2B APIs live on Render (FastAPI · OpenAPI 3.1 · Swagger <code>/docs</code>) · API.market listings submitted and <em>In Review</em> · 5 Apify Actors live on the Apify Store · 2 MCP servers built and tested, release v1.0.1 (npm publish pending) · 5 free releases / Agent Skills on <a href="https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0" rel="noopener">GitHub Release novel20-v1.0.0</a> · Pipedream→n8n kit live.</p>
-    <p><strong>Honest status:</strong> API.market store previews return HTTP 404 to <code>curl</code> and the auto-generated MCP endpoints return 404 (<code>-32001</code>) until each listing is approved — they become live when API.market completes review. Render free instances sleep after ~15 min idle (first call can take 30–60 s).</p>
+    <p><strong>Verified:</strong> __UPDATED__ · 12 B2B APIs live on Render (FastAPI · OpenAPI 3.1 · Swagger <code>/docs</code>) · <strong>1 API LIVE on API.market</strong> (<a href="https://api.market/store/workflowrefugee/ofac-sanctions-screening" rel="noopener">OFAC Sanctions Screening</a>, approved 2026-12-25) · 11 API.market listings <em>In Review</em> · 5 Apify Actors live on the Apify Store · 2 MCP servers built and tested, release v1.0.2 (npm publish pending) · 5 free releases / Agent Skills on <a href="https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0" rel="noopener">GitHub Release novel20-v1.0.0</a> · Pipedream→n8n kit live.</p>
+    <p><strong>Honest status:</strong> only the OFAC Sanctions Screening API is approved and purchasable on API.market (its store page returns 200 and its MCP endpoint is live). The other 11 store previews return HTTP 404 to <code>curl</code> and their auto-generated MCP endpoints return 404 (<code>-32001</code>) until each listing is approved. Render free instances sleep after ~15 min idle (first call can take 30–60 s).</p>
     <p>No API keys, payment data, private emails or internal paths are stored on this page. Independent products — not affiliated with Pipedream, Workday, n8n, Apify, API.market, FDA, CPSC, NHTSA, SEC, OFAC, NWS or USGS. Informational data only, not legal or financial advice.</p>
     <p class="kv">Machine-readable: <a href="apis.json">apis.json</a> · <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="sitemap.xml">sitemap.xml</a> · <a href="__REPO__" rel="noopener">source on GitHub</a></p>
   </footer>
@@ -872,7 +907,7 @@ __JSONLD__
     var h = '<article class="card" id="' + esc(it.id) + '" data-type="' + esc(it.type) + '">';
     var badges = badge(typeLabels[it.type], "type-" + it.type);
     if (it.type === "api") {
-      badges += badge("Render · live", "live") + badge("API.market · In Review", "pending") + badge(it.category);
+      badges += badge("Render · live", "live") + (it.status.apiMarketLive ? badge("API.market · LIVE NOW", "live") : badge("API.market · In Review", "pending")) + badge(it.category);
       h += '<div class="card-head"><h2>' + esc(it.name) + '</h2><div class="badges">' + badges + '</div></div>';
       h += '<p class="tagline">' + esc(it.tagline) + '</p>';
       h += '<p class="desc">' + esc(it.description) + '</p>';
@@ -882,8 +917,11 @@ __JSONLD__
         return '<div class="plan"><div class="pname">' + esc(p.plan) + '</div><div class="pprice">' + esc(p.price) + '<span>' + esc(p.period) + '</span></div><div class="pq">' + esc(p.quota) + '</div><div class="pn">' + esc(p.note) + '</div></div>';
       }).join('') + '</div>';
       h += '<div class="actions">' +
-        '<a class="btn primary" href="' + esc(it.docsURL) + '" rel="noopener" target="_blank">Swagger /docs</a>' +
-        '<a class="btn" href="' + esc(it.apiMarketURL) + '" rel="noopener" target="_blank">API.market listing</a>' +
+        (it.status.apiMarketLive
+          ? '<a class="btn primary" href="' + esc(it.apiMarketURL) + '" rel="noopener" target="_blank">Subscribe on API.market · LIVE →</a>' +
+            '<a class="btn" href="' + esc(it.docsURL) + '" rel="noopener" target="_blank">Swagger /docs</a>'
+          : '<a class="btn primary" href="' + esc(it.docsURL) + '" rel="noopener" target="_blank">Swagger /docs</a>' +
+            '<a class="btn" href="' + esc(it.apiMarketURL) + '" rel="noopener" target="_blank">API.market listing (In Review)</a>') +
         '<a class="btn" href="' + esc(it.openapiURL) + '" rel="noopener" target="_blank">openapi.json</a>' +
         '<a class="btn" href="' + esc(it.githubURL) + '" rel="noopener" target="_blank">GitHub</a>' +
         '<a class="btn" href="' + esc(it.healthURL) + '" rel="noopener" target="_blank">/health</a>' +
@@ -1036,7 +1074,7 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -
         "## Conversion path (free → paid)",
         "",
         f"- Free: Anti-Slop Agent Skills on Agensi — {AGENSI_FREE} · GitHub Release novel20-v1.0.0 — {REPO}/releases/tag/novel20-v1.0.0 · MCP servers: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`",
-        f"- Paid: 12 B2B APIs on API.market (Free trial → Pro $19/mo → Ultra $49/mo; In Review) · 5 Apify Actors live — {APIFY_STORE} · Paid packs waitlist — {WAITLIST_URL}",
+        f"- Paid: **OFAC Sanctions Screening API — LIVE on API.market now** ({OFAC_LIVE_URL}) · Free $0 (50 calls HARD) → Pro $19/mo → Ultra $49/mo · PAYG $0.0228/call. The other 11 B2B APIs are In Review. · 5 Apify Actors live — {APIFY_STORE} · Paid packs waitlist — {WAITLIST_URL}",
         "",
         "## B2B APIs (12)",
         "",
@@ -1046,7 +1084,7 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -
         lines.append(
             f"- [{r['name']}]({r['docsURL']}): {r['description']} "
             f"Pricing: Free trial $0 ({r['pricing'][0]['quota']}, HARD), Pro $19 (1,000 req/mo), Ultra $49 (5,000 req/mo). "
-            f"API.market: {r['apiMarketURL']} · MCP: {r['mcpURL']} · "
+            f"API.market: {r['apiMarketURL']} ({'**LIVE — subscribe now**' if r['status'].get('apiMarketLive') else 'In Review'}) · MCP: {r['mcpURL']} ({'LIVE' if r['status'].get('apiMarketLive') else '404 until approved'}) · "
             f"Tools: {', '.join(ops)} · GitHub: {r['githubURL']}"
         )
     lines += ["", "## Apify Actors (5)", ""]
@@ -1079,7 +1117,7 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -
         "## Status notes",
         "",
         "- All 12 B2B APIs are live on Render free tier (FastAPI, Swagger at /docs, OpenAPI at /openapi.json). Idle instances sleep after ~15 min; first call can take 30–60 s.",
-        "- API.market listings are submitted and In Review. Store preview URLs return HTTP 404 to curl and auto-generated MCP endpoints return HTTP 404 (-32001) until each listing is approved.",
+        "- API.market: **US Sanctions & OFAC SDN Screening API is LIVE** (approved 2026-12-25): store page 200, MCP endpoint live at https://prod.api.market/api/mcp/workflowrefugee/ofac-sanctions-screening (key header x-api-market-key). The other 11 listings are In Review — their store preview URLs return HTTP 404 to curl and auto-generated MCP endpoints return HTTP 404 (-32001) until approved.",
         "- The 2 MCP servers are public on GitHub and claimed on Glama (TDQS 4.1/5 (A), Discovery 83%); release v1.0.1 was published 2026-12-24 (Glama auto-release; the Glama page still shows v1.0.0 until its next build). npm publish is pending, so install from GitHub: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`.",
         "- Free releases (GitHub Release novel20-v1.0.0, 2026-12-24): AI Coding Bugfix Sample dataset, JSON Diff Lens VS Code extension, Daily Metrics Note Obsidian plugin, Discord Alert Bot. Anti-Slop Agent Skills is live on Agensi, RuleSell and AIMarket24 (AIMX in review); technical write-up on Hashnode.",
         "",
@@ -1100,7 +1138,8 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) 
         f"- **Free Agent Skills (live on Agensi):** {AGENSI_FREE}",
         f"- **Free releases (GitHub Release novel20-v1.0.0):** {REPO}/releases/tag/novel20-v1.0.0",
         "- **Free MCP servers (install from GitHub):** `npx -y github:tehygh-hue/pipedream-n8n-mcp` · `npx -y github:tehygh-hue/regulatory-recall-mcp`",
-        "- **Paid APIs (12, API.market In Review):** Free trial → Pro $19/mo → Ultra $49/mo — see Part 1",
+        f"- **Paid API LIVE NOW (1):** US Sanctions & OFAC SDN Screening API — {OFAC_LIVE_URL} · Free $0 (50 calls HARD) → Pro $19/mo → Ultra $49/mo · PAYG $0.0228/call — see Part 1 #1",
+        "- **Paid APIs In Review (11):** Free trial → Pro $19/mo → Ultra $49/mo — see Part 1",
         f"- **Paid Actors (5, live now):** {APIFY_STORE}",
         f"- **Paid packs waitlist:** {WAITLIST_URL}",
         "",
@@ -1121,8 +1160,12 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) 
             f"- **Swagger docs:** {r['docsURL']}",
             f"- **OpenAPI 3.1 spec:** {r['openapiURL']}",
             f"- **Health check:** {r['healthURL']}",
-            f"- **API.market:** {r['apiMarketURL']} (In Review; preview 404 via curl until approved)",
-            f"- **MCP endpoint:** {r['mcpURL']} (auto-generated; HTTP 404 until API.market approval)",
+            (f"- **API.market:** {r['apiMarketURL']} (**LIVE — Approved · Published · purchasable now**; Free $0 50 calls HARD · Pro $19/mo 1,000 · Ultra $49/mo 5,000 · PAYG $0.0228/call)"
+             if r["status"].get("apiMarketLive") else
+             f"- **API.market:** {r['apiMarketURL']} (In Review; preview 404 via curl until approved)"),
+            (f"- **MCP endpoint:** {r['mcpURL']} (**LIVE** — Streamable HTTP; tools ofac_screen, ofac_batch_screen, ofac_programs, health_check; key header x-api-market-key)"
+             if r["status"].get("apiMarketLive") else
+             f"- **MCP endpoint:** {r['mcpURL']} (auto-generated; HTTP 404 until API.market approval)"),
             f"- **GitHub:** {r['githubURL']}",
             f"- **Tags:** {', '.join(r['tags'])}",
             "",
@@ -1217,7 +1260,7 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) 
         "# Status & honest limits",
         "",
         "- Render free tier: services sleep after ~15 min idle; first request can take 30–60 s (HTTP 502 may occur on the first attempt — retry once).",
-        "- API.market: every listing is In Review as of 2026-12-24 (8 re-submitted after fixes; Free plan changed to Free trial $0 HARD — 50 calls / 7 days, domain-trust-radar 100). The store preview URL returns 404 to curl, and the MCP endpoint returns 404 `-32001 No API is served at ...` until approval. Gateway routes exist (`/api/v1/workflowrefugee/{slug}/...` responds 400 without an API.market key).",
+        "- API.market: **1 LIVE — US Sanctions & OFAC SDN Screening API** (approved 2026-12-25; store page 200; MCP endpoint live; gateway `/api/v1/workflowrefugee/ofac-sanctions-screening/...` reads the key from `x-api-market-key`). The other 11 listings are In Review (as of 2026-12-25): their store preview URLs return 404 to curl and MCP endpoints return 404 `-32001 No API is served at ...` until approval. All gateway routes respond 400 without an API.market key.",
         "- MCP servers: built, unit-tested (19/19) and protocol smoke-tested (24/24) on 2026-12-23; npm registry returns 404 for both packages until published.",
         "- No API keys, payment data, private emails or internal paths are published here.",
         "",
@@ -1304,8 +1347,9 @@ def _static_card(it: dict) -> str:
     h = [f'<article class="card" id="{_esc(it["id"])}" data-type="{_esc(t)}">']
     if t == "api":
         badges += ('<span class="badge live">Render · live</span>'
-                   '<span class="badge pending">API.market · In Review</span>'
-                   f'<span class="badge">{_esc(it["category"])}</span>')
+                   + ('<span class="badge live">API.market · LIVE NOW</span>' if it["status"].get("apiMarketLive")
+                      else '<span class="badge pending">API.market · In Review</span>')
+                   + f'<span class="badge">{_esc(it["category"])}</span>')
         h.append(f'<div class="card-head"><h2>{_esc(it["name"])}</h2><div class="badges">{badges}</div></div>')
         h.append(f'<p class="tagline">{_esc(it["tagline"])}</p>')
         h.append(f'<p class="desc">{_esc(it["description"])}</p>')
@@ -1322,9 +1366,14 @@ def _static_card(it: dict) -> str:
             f'<div class="pq">{_esc(p["quota"])}</div><div class="pn">{_esc(p["note"])}</div></div>'
             for p in it["pricing"])
         h.append('<div class="section-label">Pricing (API.market)</div><div class="plans">' + plans + '</div>')
+        if it["status"].get("apiMarketLive"):
+            api_btns = (f'<a class="btn primary" href="{_esc(it["apiMarketURL"])}" rel="noopener" target="_blank">Subscribe on API.market · LIVE →</a>'
+                        f'<a class="btn" href="{_esc(it["docsURL"])}" rel="noopener" target="_blank">Swagger /docs</a>')
+        else:
+            api_btns = (f'<a class="btn primary" href="{_esc(it["docsURL"])}" rel="noopener" target="_blank">Swagger /docs</a>'
+                        f'<a class="btn" href="{_esc(it["apiMarketURL"])}" rel="noopener" target="_blank">API.market listing (In Review)</a>')
         h.append('<div class="actions">'
-                 f'<a class="btn primary" href="{_esc(it["docsURL"])}" rel="noopener" target="_blank">Swagger /docs</a>'
-                 f'<a class="btn" href="{_esc(it["apiMarketURL"])}" rel="noopener" target="_blank">API.market listing</a>'
+                 + api_btns +
                  f'<a class="btn" href="{_esc(it["openapiURL"])}" rel="noopener" target="_blank">openapi.json</a>'
                  f'<a class="btn" href="{_esc(it["githubURL"])}" rel="noopener" target="_blank">GitHub</a>'
                  f'<a class="btn" href="{_esc(it["healthURL"])}" rel="noopener" target="_blank">/health</a>'
@@ -1415,6 +1464,7 @@ def _static_card(it: dict) -> str:
 
 def main():
     api_recs = [api_record(a) for a in APIS]
+    api_recs.sort(key=lambda r: 0 if r["status"].get("apiMarketLive") else 1)  # LIVE listing first
     actor_recs = [actor_record(a) for a in APIFY_ACTORS]
     mcp_recs = [mcp_record(m) for m in MCP_SERVERS]
     auto_recs = [automation_record(t) for t in AUTOMATION]

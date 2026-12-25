@@ -1,6 +1,6 @@
 # B2B API & MCP Hub — full catalog
 
-Site: https://tehygh-hue.github.io/b2b-api-mcp-hub/ · Catalog JSON: https://tehygh-hue.github.io/b2b-api-mcp-hub/apis.json · Source: https://github.com/tehygh-hue/b2b-api-mcp-hub · Updated: 2026-12-25
+Site: https://tehygh-hue.github.io/b2b-api-mcp-hub/ · Catalog JSON: https://tehygh-hue.github.io/b2b-api-mcp-hub/apis.json · Source: https://github.com/tehygh-hue/b2b-api-mcp-hub · Updated: 2026-12-26
 
 Use this file when you need complete endpoint lists, pricing, sample requests and known limits.
 
@@ -9,7 +9,8 @@ Use this file when you need complete endpoint lists, pricing, sample requests an
 - **Free Agent Skills (live on Agensi):** https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills
 - **Free releases (GitHub Release novel20-v1.0.0):** https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0
 - **Free MCP servers (install from GitHub):** `npx -y github:tehygh-hue/pipedream-n8n-mcp` · `npx -y github:tehygh-hue/regulatory-recall-mcp`
-- **Paid APIs (12, API.market In Review):** Free trial → Pro $19/mo → Ultra $49/mo — see Part 1
+- **Paid API LIVE NOW (1):** US Sanctions & OFAC SDN Screening API — https://api.market/store/workflowrefugee/ofac-sanctions-screening · Free $0 (50 calls HARD) → Pro $19/mo → Ultra $49/mo · PAYG $0.0228/call — see Part 1 #1
+- **Paid APIs In Review (11):** Free trial → Pro $19/mo → Ultra $49/mo — see Part 1
 - **Paid Actors (5, live now):** https://apify.com/ecru_jaguar
 - **Paid packs waitlist:** https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1
 
@@ -17,7 +18,51 @@ Use this file when you need complete endpoint lists, pricing, sample requests an
 
 # Part 1 — B2B APIs (12)
 
-## 1. Workflow Refugee Converter & Audit API
+## 1. US Sanctions & OFAC SDN Screening API
+
+- **Slug:** `ofac-sanctions-screening`
+- **Category:** Finance / Compliance
+- **One-liner:** Fuzzy-screen names, crypto wallets, IMOs and vessels against the official OFAC SDN list: 0–100 score, decision.
+- **Tagline:** Fuzzy-screen people, companies, vessels, aircraft and crypto wallets against the official U.S. Treasury OFAC SDN list — 0–100 match score, instant decision, MCP-ready
+- **Base URL:** https://ofac-sanctions-screening-api.onrender.com
+- **Swagger docs:** https://ofac-sanctions-screening-api.onrender.com/docs
+- **OpenAPI 3.1 spec:** https://ofac-sanctions-screening-api.onrender.com/openapi.json
+- **Health check:** https://ofac-sanctions-screening-api.onrender.com/health
+- **API.market:** https://api.market/store/workflowrefugee/ofac-sanctions-screening (**LIVE — Approved · Published · purchasable now**; Free $0 50 calls HARD · Pro $19/mo 1,000 · Ultra $49/mo 5,000 · PAYG $0.0228/call)
+- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/ofac-sanctions-screening (**LIVE** — Streamable HTTP; tools ofac_screen, ofac_batch_screen, ofac_programs, health_check; key header x-api-market-key)
+- **GitHub:** https://github.com/tehygh-hue/ofac-sanctions-screening-api
+- **Tags:** ofac, sdn, sanctions, sanctions-screening, aml, kyc, compliance, treasury, fuzzy-matching, crypto-address, vessel, mcp
+
+### Endpoints
+
+| Method | Path | operationId (MCP tool) | Summary |
+| --- | --- | --- | --- |
+| GET | `/` | `service_index` | Service index |
+| GET | `/health` | `health_check` | Health check |
+| POST | `/v1/screen` | `ofac_screen` | Screen one name against the OFAC SDN list |
+| POST | `/v1/batch-screen` | `ofac_batch_screen` | Screen up to 50 names against the OFAC SDN list in one call |
+| GET | `/v1/programs` | `ofac_programs` | OFAC sanctions programs with entry counts and SDN list metadata |
+
+### Pricing (API.market)
+
+| Plan | Price | Quota | Notes |
+| --- | --- | --- | --- |
+| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
+| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
+| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
+
+### Sample request
+
+```bash
+curl -X POST "https://ofac-sanctions-screening-api.onrender.com/v1/screen" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $API_MARKET_KEY" \
+  -d '{"name": "Vladimir Putin"}'
+```
+
+---
+
+## 2. Workflow Refugee Converter & Audit API
 
 - **Slug:** `workflow-refugee-audit`
 - **Category:** Developer Tools / Automation
@@ -61,7 +106,7 @@ curl -X POST "https://workflow-refugee-audit-api.onrender.com/v1/audit" \
 
 ---
 
-## 2. US Compliance & Recall Risk API
+## 3. US Compliance & Recall Risk API
 
 - **Slug:** `us-compliance-recall-risk`
 - **Category:** Business / Compliance & Risk
@@ -105,7 +150,7 @@ curl -X POST "https://us-compliance-recall-risk-api.onrender.com/v1/risk-check" 
 
 ---
 
-## 3. Dependency Patch Priority & Exploit Risk API
+## 4. Dependency Patch Priority & Exploit Risk API
 
 - **Slug:** `dependency-patch-priority`
 - **Category:** Developer Tools / Security
@@ -149,7 +194,7 @@ curl -X POST "https://dependency-patch-priority-api.onrender.com/v1/package-risk
 
 ---
 
-## 4. Federal Register Change-Diff Decision API
+## 5. Federal Register Change-Diff Decision API
 
 - **Slug:** `federal-register-change-diff`
 - **Category:** Government / Regulatory Data
@@ -191,7 +236,7 @@ curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=3
 
 ---
 
-## 5. USAspending Federal Contract Recompete Radar API
+## 6. USAspending Federal Contract Recompete Radar API
 
 - **Slug:** `usaspending-recompete-radar`
 - **Category:** Business / GovCon Intelligence
@@ -235,7 +280,7 @@ curl -X POST "https://usaspending-recompete-radar-api.onrender.com/v1/recompetes
 
 ---
 
-## 6. SEC EDGAR 8-K Material Event & Risk Signal API
+## 7. SEC EDGAR 8-K Material Event & Risk Signal API
 
 - **Slug:** `sec-8k-signals`
 - **Category:** Finance / SEC Data
@@ -279,7 +324,7 @@ curl -X POST "https://sec-8k-signals-api.onrender.com/v1/company-events" \
 
 ---
 
-## 7. ClinicalTrials.gov Sponsor Compliance & Delay Radar API
+## 8. ClinicalTrials.gov Sponsor Compliance & Delay Radar API
 
 - **Slug:** `clinical-trials-radar`
 - **Category:** Health / Clinical Trials Data
@@ -317,50 +362,6 @@ curl -X POST "https://sec-8k-signals-api.onrender.com/v1/company-events" \
 ```bash
 curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?limit=10" \
   -H "Authorization: Bearer $API_MARKET_KEY"
-```
-
----
-
-## 8. US Sanctions & OFAC SDN Screening API
-
-- **Slug:** `ofac-sanctions-screening`
-- **Category:** Finance / Compliance
-- **One-liner:** Fuzzy-screen names, crypto wallets, IMOs and vessels against the official OFAC SDN list: 0–100 score, decision.
-- **Tagline:** Fuzzy-screen people, companies, vessels, aircraft and crypto wallets against the official U.S. Treasury OFAC SDN list — 0–100 match score, instant decision, MCP-ready
-- **Base URL:** https://ofac-sanctions-screening-api.onrender.com
-- **Swagger docs:** https://ofac-sanctions-screening-api.onrender.com/docs
-- **OpenAPI 3.1 spec:** https://ofac-sanctions-screening-api.onrender.com/openapi.json
-- **Health check:** https://ofac-sanctions-screening-api.onrender.com/health
-- **API.market:** https://api.market/store/workflowrefugee/ofac-sanctions-screening (In Review; preview 404 via curl until approved)
-- **MCP endpoint:** https://prod.api.market/api/mcp/workflowrefugee/ofac-sanctions-screening (auto-generated; HTTP 404 until API.market approval)
-- **GitHub:** https://github.com/tehygh-hue/ofac-sanctions-screening-api
-- **Tags:** ofac, sdn, sanctions, sanctions-screening, aml, kyc, compliance, treasury, fuzzy-matching, crypto-address, vessel, mcp
-
-### Endpoints
-
-| Method | Path | operationId (MCP tool) | Summary |
-| --- | --- | --- | --- |
-| GET | `/` | `service_index` | Service index |
-| GET | `/health` | `health_check` | Health check |
-| POST | `/v1/screen` | `ofac_screen` | Screen one name against the OFAC SDN list |
-| POST | `/v1/batch-screen` | `ofac_batch_screen` | Screen up to 50 names against the OFAC SDN list in one call |
-| GET | `/v1/programs` | `ofac_programs` | OFAC sanctions programs with entry counts and SDN list metadata |
-
-### Pricing (API.market)
-
-| Plan | Price | Quota | Notes |
-| --- | --- | --- | --- |
-| Free trial | $0 | 50 calls / 7 days | Hard cap — no overage calls; all 5 endpoints |
-| Pro | $19/mo | 1,000 requests / month | Hard cap — stops when quota is used |
-| Ultra | $49/mo | 5,000 requests / month | Hard cap — stops when quota is used |
-
-### Sample request
-
-```bash
-curl -X POST "https://ofac-sanctions-screening-api.onrender.com/v1/screen" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $API_MARKET_KEY" \
-  -d '{"name": "Vladimir Putin"}'
 ```
 
 ---
@@ -815,7 +816,7 @@ curl -fsSL https://raw.githubusercontent.com/tehygh-hue/anti-slop-agent-skills/m
 # Status & honest limits
 
 - Render free tier: services sleep after ~15 min idle; first request can take 30–60 s (HTTP 502 may occur on the first attempt — retry once).
-- API.market: every listing is In Review as of 2026-12-24 (8 re-submitted after fixes; Free plan changed to Free trial $0 HARD — 50 calls / 7 days, domain-trust-radar 100). The store preview URL returns 404 to curl, and the MCP endpoint returns 404 `-32001 No API is served at ...` until approval. Gateway routes exist (`/api/v1/workflowrefugee/{slug}/...` responds 400 without an API.market key).
+- API.market: **1 LIVE — US Sanctions & OFAC SDN Screening API** (approved 2026-12-25; store page 200; MCP endpoint live; gateway `/api/v1/workflowrefugee/ofac-sanctions-screening/...` reads the key from `x-api-market-key`). The other 11 listings are In Review (as of 2026-12-25): their store preview URLs return 404 to curl and MCP endpoints return 404 `-32001 No API is served at ...` until approval. All gateway routes respond 400 without an API.market key.
 - MCP servers: built, unit-tested (19/19) and protocol smoke-tested (24/24) on 2026-12-23; npm registry returns 404 for both packages until published.
 - No API keys, payment data, private emails or internal paths are published here.
 
