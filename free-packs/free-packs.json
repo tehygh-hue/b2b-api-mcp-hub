@@ -1,0 +1,80 @@
+{
+  "name": "Free Creator Packs",
+  "version": "1.0.0",
+  "updated": "2026-12-29",
+  "url": "https://tehygh-hue.github.io/b2b-api-mcp-hub/free-packs/",
+  "hub": "https://tehygh-hue.github.io/b2b-api-mcp-hub/",
+  "release": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/free-packs-v1.0.0",
+  "price": "0 USD (free direct download, no signup)",
+  "license_note": "See the LICENSE file inside each ZIP.",
+  "packs": [
+    {
+      "slug": "svg-icons",
+      "name": "Clean SVG Icon & Badge Pack",
+      "page": "https://tehygh-hue.github.io/b2b-api-mcp-hub/free-packs/svg-icons/",
+      "download": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/free-packs-v1.0.0/clean_svg_icon_pack_v1.zip",
+      "file": "clean_svg_icon_pack_v1.zip",
+      "size_bytes": 251035,
+      "sha256": "54b500f4adb9bd47946880135b70d1302a967aa36f3cc4986241a92cfe2506df",
+      "keywords": "svg icons, icon pack, ecommerce icons, saas icons, trust badges, line icons, free svg, shopify icons"
+    },
+    {
+      "slug": "low-poly-desk-props",
+      "name": "Low-Poly Desk Props",
+      "page": "https://tehygh-hue.github.io/b2b-api-mcp-hub/free-packs/low-poly-desk-props/",
+      "download": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/free-packs-v1.0.0/lowpoly_desk_props_pack_v1.zip",
+      "file": "lowpoly_desk_props_pack_v1.zip",
+      "size_bytes": 513435,
+      "sha256": "52ad78420b373171ca94684839c01e3d5c1be03823d313d7084d0a76d76fcdb5",
+      "keywords": "low poly 3d models, desk props, game assets, glb, obj, blender, unity, godot, unreal, free 3d models"
+    },
+    {
+      "slug": "jlpt-anki",
+      "name": "JLPT N2/N1 200 — Vocabulary & Grammar Anki Deck",
+      "page": "https://tehygh-hue.github.io/b2b-api-mcp-hub/free-packs/jlpt-anki/",
+      "download": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/free-packs-v1.0.0/JLPT_N2_N1_200_Anki_Deck_v1.zip",
+      "file": "JLPT_N2_N1_200_Anki_Deck_v1.zip",
+      "size_bytes": 30807,
+      "sha256": "4f308e3110134371be42f9548a90d99da1341ce31bd3292f0521531b228d7403",
+      "keywords": "jlpt, anki, jlpt n2, jlpt n1, japanese vocabulary, japanese grammar, flashcards, apkg, free anki deck"
+    },
+    {
+      "slug": "small-business-spreadsheets",
+      "name": "Small-Business Spreadsheet Templates 2027",
+      "page": "https://tehygh-hue.github.io/b2b-api-mcp-hub/free-packs/small-business-spreadsheets/",
+      "download": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/free-packs-v1.0.0/Excel_SmallBusiness_Templates_2027_v1.zip",
+      "file": "Excel_SmallBusiness_Templates_2027_v1.zip",
+      "size_bytes": 49343,
+      "sha256": "83eee180f0eccb1f3778ef2446b6faa4230c77ffe3d87b2a9e31598b707c0972",
+      "keywords": "excel templates, google sheets, rental property cashflow, airbnb spreadsheet, ecommerce profit margin, inventory tracker, small business spreadsheet, free template"
+    },
+    {
+      "slug": "cinema-lut-pack",
+      "name": "Cinema LUT Pack — 10 Original 3D LUTs",
+      "page": "https://tehygh-hue.github.io/b2b-api-mcp-hub/free-packs/cinema-lut-pack/",
+      "download": "https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/download/free-packs-v1.0.0/Cinema_LUT_Pack_10_Original_3D_LUTs.zip",
+      "file": "Cinema_LUT_Pack_10_Original_3D_LUTs.zip",
+      "size_bytes": 20204535,
+      "sha256": "fe618df5145468ddd1854be1b475ced7e77f3b850bdad0846a0f9db8e50cf51f",
+      "keywords": "free luts, 3d lut, .cube, color grading, davinci resolve luts, premiere pro luts, final cut pro, obs lut, cinematic luts, teal and orange"
+    }
+  ],
+  "apis": [
+    {
+      "name": "US Sanctions & OFAC SDN Screening API",
+      "url": "https://api.market/store/workflowrefugee/ofac-sanctions-screening",
+      "payg_per_call_usd": 0.0228,
+      "free_trial": "50 calls / 7 days"
+    },
+    {
+      "name": "Workflow Refugee Converter & Audit API",
+      "url": "https://api.market/store/workflowrefugee/workflow-refugee-audit",
+      "payg_per_call_usd": 0.0228,
+      "free_trial": "50 calls / 7 days"
+    }
+  ],
+  "cross_link": {
+    "kr_fiscal_check": "https://kr-fiscal-check.dynv6.net/",
+    "b2b_api_mcp_hub": "https://tehygh-hue.github.io/b2b-api-mcp-hub/"
+  }
+}

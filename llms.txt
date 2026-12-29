@@ -10,7 +10,7 @@
 
 ## Conversion path (free → paid)
 
-- Free: Anti-Slop Agent Skills on Agensi — https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills · GitHub Release novel20-v1.0.0 — https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0 · MCP servers: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`
+- Free: 5 Free Creator Packs (SVG icons, low-poly 3D, JLPT Anki, Excel templates, cinema LUTs) — https://tehygh-hue.github.io/b2b-api-mcp-hub/free-packs/ · GitHub Release free-packs-v1.0.0 — https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/free-packs-v1.0.0 · Anti-Slop Agent Skills on Agensi — https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills · GitHub Release novel20-v1.0.0 — https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0 · MCP servers: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`
 - Paid: **OFAC Sanctions Screening API — LIVE on API.market now** (https://api.market/store/workflowrefugee/ofac-sanctions-screening) · Free $0 (50 calls HARD) → Pro $19/mo → Ultra $49/mo · PAYG $0.0228/call. The other 11 B2B APIs are In Review. · 5 Apify Actors live — https://apify.com/ecru_jaguar · Paid packs waitlist — https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1
 
 ## B2B APIs (12)

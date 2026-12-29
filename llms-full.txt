@@ -6,6 +6,7 @@ Use this file when you need complete endpoint lists, pricing, sample requests an
 
 # Part 0 — Start free → upgrade
 
+- **5 Free Creator Packs (free direct download, no signup):** https://tehygh-hue.github.io/b2b-api-mcp-hub/free-packs/ · GitHub Release free-packs-v1.0.0 — https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/free-packs-v1.0.0
 - **Free Agent Skills (live on Agensi):** https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills
 - **Free releases (GitHub Release novel20-v1.0.0):** https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0
 - **Free MCP servers (install from GitHub):** `npx -y github:tehygh-hue/pipedream-n8n-mcp` · `npx -y github:tehygh-hue/regulatory-recall-mcp`

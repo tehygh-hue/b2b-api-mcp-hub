@@ -761,6 +761,7 @@ __JSONLD__
   <div class="wrap top-row">
     <div class="brand"><span class="dot" aria-hidden="true"></span>B2B API &amp; MCP Hub</div>
     <nav class="nav" aria-label="Machine-readable files">
+      <a href="free-packs/">Free Packs</a>
       <a href="llms.txt">llms.txt</a>
       <a href="llms-full.txt">llms-full.txt</a>
       <a href="apis.json">apis.json</a>
@@ -795,6 +796,7 @@ __JSONLD__
       <h2>1 · Start free</h2>
       <p>Install an MCP server from GitHub, run the free Anti-Slop Agent Skills pack on Agensi, or download a verified release from novel20-v1.0.0.</p>
       <div class="actions">
+        <a class="btn primary" href="free-packs/">5 Free Creator Packs · direct download</a>
         <a class="btn primary" href="https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills" rel="noopener" target="_blank">Free Agent Skills · Agensi LIVE</a>
         <a class="btn" href="https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0" rel="noopener" target="_blank">Free releases novel20-v1.0.0</a>
         <a class="btn" href="https://github.com/tehygh-hue/pipedream-n8n-mcp" rel="noopener" target="_blank">MCP install (GitHub)</a>
@@ -826,6 +828,7 @@ __JSONLD__
 
   <footer>
     <p><strong>Verified:</strong> __UPDATED__ · 12 B2B APIs live on Render (FastAPI · OpenAPI 3.1 · Swagger <code>/docs</code>) · <strong>1 API LIVE on API.market</strong> (<a href="https://api.market/store/workflowrefugee/ofac-sanctions-screening" rel="noopener">OFAC Sanctions Screening</a>, approved 2026-12-25) · 11 API.market listings <em>In Review</em> · 5 Apify Actors live on the Apify Store · 2 MCP servers built and tested, release v1.0.2 (npm publish pending) · 5 free releases / Agent Skills on <a href="https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0" rel="noopener">GitHub Release novel20-v1.0.0</a> · Pipedream→n8n kit live.</p>
+    <p><strong>Free Creator Packs:</strong> 5 original packs (80 SVG icons &amp; badges, 10 low-poly 3D desk props, 200 JLPT N2/N1 Anki cards, 2 small-business Excel templates, 10 cinema 3D LUTs) — free direct download, no signup, at <a href="free-packs/">/free-packs/</a> (GitHub Release <a href="https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/free-packs-v1.0.0" rel="noopener">free-packs-v1.0.0</a>).</p>
     <p><strong>Honest status:</strong> only the OFAC Sanctions Screening API is approved and purchasable on API.market (its store page returns 200 and its MCP endpoint is live). The other 11 store previews return HTTP 404 to <code>curl</code> and their auto-generated MCP endpoints return 404 (<code>-32001</code>) until each listing is approved. Render free instances sleep after ~15 min idle (first call can take 30–60 s).</p>
     <p>No API keys, payment data, private emails or internal paths are stored on this page. Independent products — not affiliated with Pipedream, Workday, n8n, Apify, API.market, FDA, CPSC, NHTSA, SEC, OFAC, NWS or USGS. Informational data only, not legal or financial advice.</p>
     <p class="kv">Machine-readable: <a href="apis.json">apis.json</a> · <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="sitemap.xml">sitemap.xml</a> · <a href="__REPO__" rel="noopener">source on GitHub</a></p>
@@ -1073,7 +1076,7 @@ def build_llms_txt(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) -
         "",
         "## Conversion path (free → paid)",
         "",
-        f"- Free: Anti-Slop Agent Skills on Agensi — {AGENSI_FREE} · GitHub Release novel20-v1.0.0 — {REPO}/releases/tag/novel20-v1.0.0 · MCP servers: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`",
+        f"- Free: 5 Free Creator Packs (SVG icons, low-poly 3D, JLPT Anki, Excel templates, cinema LUTs) — {SITE}free-packs/ · GitHub Release free-packs-v1.0.0 — {REPO}/releases/tag/free-packs-v1.0.0 · Anti-Slop Agent Skills on Agensi — {AGENSI_FREE} · GitHub Release novel20-v1.0.0 — {REPO}/releases/tag/novel20-v1.0.0 · MCP servers: `npx -y github:tehygh-hue/pipedream-n8n-mcp` / `npx -y github:tehygh-hue/regulatory-recall-mcp`",
         f"- Paid: **OFAC Sanctions Screening API — LIVE on API.market now** ({OFAC_LIVE_URL}) · Free $0 (50 calls HARD) → Pro $19/mo → Ultra $49/mo · PAYG $0.0228/call. The other 11 B2B APIs are In Review. · 5 Apify Actors live — {APIFY_STORE} · Paid packs waitlist — {WAITLIST_URL}",
         "",
         "## B2B APIs (12)",
@@ -1135,6 +1138,7 @@ def build_llms_full(api_recs, actor_recs, mcp_recs, auto_recs, release_recs=()) 
         "",
         "# Part 0 — Start free → upgrade",
         "",
+        f"- **5 Free Creator Packs (free direct download, no signup):** {SITE}free-packs/ · GitHub Release free-packs-v1.0.0 — {REPO}/releases/tag/free-packs-v1.0.0",
         f"- **Free Agent Skills (live on Agensi):** {AGENSI_FREE}",
         f"- **Free releases (GitHub Release novel20-v1.0.0):** {REPO}/releases/tag/novel20-v1.0.0",
         "- **Free MCP servers (install from GitHub):** `npx -y github:tehygh-hue/pipedream-n8n-mcp` · `npx -y github:tehygh-hue/regulatory-recall-mcp`",
@@ -1501,6 +1505,13 @@ def main():
         f"  <url><loc>{SITE}llms.txt</loc><lastmod>{UPDATED}</lastmod><priority>0.8</priority></url>",
         f"  <url><loc>{SITE}llms-full.txt</loc><lastmod>{UPDATED}</lastmod><priority>0.8</priority></url>",
         f"  <url><loc>{SITE}apis.json</loc><lastmod>{UPDATED}</lastmod><priority>0.8</priority></url>",
+        f"  <url><loc>{SITE}free-packs/</loc><lastmod>{UPDATED}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>",
+        f"  <url><loc>{SITE}free-packs/free-packs.json</loc><lastmod>{UPDATED}</lastmod><priority>0.6</priority></url>",
+        f"  <url><loc>{SITE}free-packs/svg-icons/</loc><lastmod>{UPDATED}</lastmod><priority>0.8</priority></url>",
+        f"  <url><loc>{SITE}free-packs/low-poly-desk-props/</loc><lastmod>{UPDATED}</lastmod><priority>0.8</priority></url>",
+        f"  <url><loc>{SITE}free-packs/jlpt-anki/</loc><lastmod>{UPDATED}</lastmod><priority>0.8</priority></url>",
+        f"  <url><loc>{SITE}free-packs/small-business-spreadsheets/</loc><lastmod>{UPDATED}</lastmod><priority>0.8</priority></url>",
+        f"  <url><loc>{SITE}free-packs/cinema-lut-pack/</loc><lastmod>{UPDATED}</lastmod><priority>0.8</priority></url>",
         "</urlset>",
         "",
     ]
